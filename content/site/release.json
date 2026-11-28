@@ -1,15 +1,15 @@
 {
-  "version": "1.59.82",
-  "displayVersion": "v1.59.82",
-  "date": "2026-11-22",
+  "version": "1.59.90",
+  "displayVersion": "v1.59.90",
+  "date": "2026-11-28",
   "downloadIntro": {
-    "zh": "Mac 与 Windows 版均已更新至 v1.59.82，Mac 版现提供 Apple 芯片与 Intel 芯片两个安装包。请选择与你的电脑匹配的安装包。",
-    "en": "Mac and Windows are now v1.59.82, and Mac now comes in Apple silicon and Intel builds. Choose the installer that matches your computer."
+    "zh": "Windows 版已更新至 v1.59.90，Mac 版当前为 v1.59.82（Apple 芯片与 Intel 芯片两个安装包）。请选择与你的电脑匹配的安装包。",
+    "en": "Windows is now v1.59.90; the current Mac release is v1.59.82, in Apple silicon and Intel builds. Choose the installer that matches your computer."
   },
   "windows": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.59.82-Setup.exe",
-    "fileName": "TradeReplay-1.59.82-Setup.exe",
-    "installerLabel": ".exe · v1.59.82",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.59.90-Setup.exe",
+    "fileName": "TradeReplay-1.59.90-Setup.exe",
+    "installerLabel": ".exe · v1.59.90",
     "summary": {
       "zh": "适用于常见的 Intel 与 AMD 电脑，提供标准安装程序。",
       "en": "For common Intel and AMD PCs, delivered as a standard installer."
@@ -43,8 +43,48 @@
   "highlights": [
     {
       "type": "new",
-      "zh": "K线收线倒计时可以显示在价格线旁：每个图表窗格在最新价标签左边显示自己周期的倒计时，多个窗格看不同周期时各看各的。在图表显示菜单或「设置 → 图表」里选「关 / 工具栏 / 价格线」，原来的开关自动换成对应选项，默认仍为关。",
-      "en": "The candle close countdown can sit beside the price line: each chart pane shows its own timeframe's countdown next to the last-price label, so panes on different timeframes each show their own. Choose Off / Toolbar / Last price line in the chart display menu or Settings → Chart; the old switch carries over, and the default stays Off."
+      "zh": "首页概览模块化：进入编辑模式后，可以拖动卡片调整位置和宽窄、隐藏卡片、为每张卡片设置数据范围，还能从模板（数字、图表、列表、便签、快捷方式）添加新卡片。",
+      "en": "A modular overview: in edit mode, drag cards to move and resize them, hide cards, give each card its own data scope, and add new cards from templates (number, chart, list, note, shortcut)."
+    },
+    {
+      "type": "new",
+      "zh": "存档导出 / 导入：训练或回测存档可以导出成一个文件，再导入成新存档，停在导出时的那根 K 线，持仓和挂单都在。可用来备份，也可以分享给别人。",
+      "en": "Export archive / Import archive: a training or backtest archive goes out as one file and comes back as a new archive, on the bar it was exported at, with its positions and orders. Use it as a backup or to share an archive."
+    },
+    {
+      "type": "new",
+      "zh": "外观主题新增「跟随系统」；交易线可以按入场、止损、止盈、挂单、历史分别设置粗细和线型，自定义配色可以保存多套。",
+      "en": "The theme can Follow system. Entry, stop, target, order and history lines each get their own width and dash, and several custom palettes can be saved."
+    },
+    {
+      "type": "new",
+      "zh": "持仓表表头可以切换「合并 / 逐笔」显示（快捷键 W）；设置新增「以损定量计入交易成本」；画线模板可以按时间或名称排序，连同画线文字一起保存，画线文字按回车换行。",
+      "en": "The positions table header switches between merged and per-order rows (W). Settings add Risk sizing includes trading costs. Drawing templates sort by time or name and keep the drawing's text; Enter starts a new line in drawing text."
+    },
+    {
+      "type": "new",
+      "zh": "「1 大 4 小」「1 大加 2×2」布局里的小窗格分隔线可以拖动；国内期货 8888 指数、9998 次主力补全 2005–2024 年历史。",
+      "en": "The small panes of the 1 large + 4 small and 1 large + 2×2 layouts can be resized by dragging. Chinese futures 8888 index and 9998 secondary series now include 2005–2024."
+    },
+    {
+      "type": "improved",
+      "zh": "「播到头」「保证金不足」等提示显示在图表右上角；坐标轴数字等宽，价格标签宽度保持稳定；交易线在高分屏上粗细更均匀；Tick 回放更流畅。",
+      "en": "Notices such as end of data or insufficient margin show in the chart's top-right corner; axis digits are tabular so price labels keep their width; trade lines are more even on high-DPI screens; tick replay is smoother."
+    },
+    {
+      "type": "improved",
+      "zh": "首页 AI 教练和统计 AI 短评改为点击后生成；账号服务器连接更稳定，主地址连接不上时自动切换备用地址；重新导入同一品种的数据时默认合并，已有训练存档保持可以播放。",
+      "en": "The overview AI coach and the statistics AI summary run when you click; the account server connection is more robust and switches to a backup address when the main one cannot be reached; re-importing a symbol merges by default and keeps existing training archives playable."
+    },
+    {
+      "type": "fixed",
+      "zh": "切换资料库、恢复资料库副本时可以正常打开已有资料库；MT 实盘图上的买价线按经纪商实时点差显示，MT5 实盘连接期间自动补齐分钟 K 线。",
+      "en": "Switching libraries and restoring a library copy open existing libraries normally; the ask line on live MT charts follows the broker's live spread, and live MT5 fills in minute bars while connected."
+    },
+    {
+      "type": "fixed",
+      "zh": "复杂 Pine 脚本（如 SMC）在长图上正常计算，颜色参数正确显示为颜色；回放单步前进每次准确前进一根 K 线；历史列表的排序和筛选在切换页面后保留；数据教练准确统计已写的交易笔记；录入快捷键只作用于当前选中的一行；浅色、深色切换时控件颜色同步变化。",
+      "en": "Complex Pine scripts such as SMC compute normally on long charts, with colour inputs shown as colours; a replay step moves exactly one bar; History keeps its sort and filters across pages; the data coach counts the trade notes you write; shortcut capture applies only to the selected row; controls change colour together when switching between light and dark."
     }
   ]
 }
