@@ -1,13 +1,24 @@
-// Referral rewards: sign in with an email code, then show the lifetime
-// member's referral code, tier, balances, payout QR codes and withdrawals.
-// Everything talks to the license Worker, which allows this site's origin on
-// its sign-in and /v2/referral/* routes only.
+// Referral rewards: the lifetime member's referral code, tier, balances,
+// payout QR codes and withdrawals, from the license Worker.
+//
+// One sign-in for this site and the web version: /app/account.js
+// (window.TradeReplayAccount, built from the app repo's
+// src/web/account/siteAccount.ts) shares the web version's session, renews it
+// with the same code and lock, and sends requests through the same list of
+// service addresses. Signed out, the page sends the visitor to /app/ to sign
+// in, and /app/ comes back here. Until the last ones expire (30 days from
+// 2026-12-04), a token from this page's own earlier sign-in still works.
 (() => {
-  const PRODUCTION_API = 'https://license.tradereplay.dev'
+  const LEGACY_API = 'https://license.tradereplay.dev'
   const localPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname)
   // Only a local preview may point the page at another Worker.
-  const API = (localPreview && new URLSearchParams(window.location.search).get('api')) || PRODUCTION_API
-  const SESSION_KEY = 'tradereplay-referral-session'
+  const PREVIEW_API = localPreview && new URLSearchParams(window.location.search).get('api')
+  const LEGACY_SESSION_KEY = 'tradereplay-referral-session'
+  // Set just before sending the visitor to /app/ to sign in: coming back
+  // still signed out (it should not happen) shows the button instead of
+  // going round again.
+  const SIGN_IN_TRIP_KEY = 'tradereplay-referral-sign-in-trip'
+  const SIGN_IN_TRIP_MS = 60_000
   const MAX_QR_SIDE = 1000
   const MAX_UPLOAD_BYTES = 1_400_000
 
@@ -15,53 +26,56 @@
   const isChinese = () => document.documentElement.lang !== 'en'
   const L = (zh, en) => (isChinese() ? zh : en)
 
-  let session = readSession()
-  let pendingSignIn = null
+  const account = window.TradeReplayAccount || null
+  let legacy = readLegacySession()
   let summary = null
   const qrUrls = {}
 
-  // The sign-in stays on this computer across browser restarts until it
-  // expires or the visitor signs out. Earlier pages kept it per tab only.
-  function readSession() {
+  /** The earlier sign-in of this page (a 30-day website token), while valid. */
+  function readLegacySession() {
     try {
-      const raw = window.localStorage.getItem(SESSION_KEY) || window.sessionStorage.getItem(SESSION_KEY)
+      const raw = window.localStorage.getItem(LEGACY_SESSION_KEY) || window.sessionStorage.getItem(LEGACY_SESSION_KEY)
       const stored = JSON.parse(raw || 'null')
-      if (stored && typeof stored.token === 'string' && stored.expiresAt > Date.now()) {
-        window.localStorage.setItem(SESSION_KEY, JSON.stringify(stored))
-        window.sessionStorage.removeItem(SESSION_KEY)
-        return stored
-      }
-      window.localStorage.removeItem(SESSION_KEY)
+      window.sessionStorage.removeItem(LEGACY_SESSION_KEY)
+      if (stored && typeof stored.token === 'string' && stored.expiresAt > Date.now()) return stored
+      window.localStorage.removeItem(LEGACY_SESSION_KEY)
     } catch {
-      // Storage is optional; the visitor signs in again.
+      // Storage is optional.
     }
     return null
   }
 
-  function saveSession(value) {
-    session = value
+  function clearLegacySession() {
+    legacy = null
     try {
-      if (value) window.localStorage.setItem(SESSION_KEY, JSON.stringify(value))
-      else window.localStorage.removeItem(SESSION_KEY)
-      window.sessionStorage.removeItem(SESSION_KEY)
+      window.localStorage.removeItem(LEGACY_SESSION_KEY)
+      window.sessionStorage.removeItem(LEGACY_SESSION_KEY)
     } catch {
-      // Keep the in-memory session.
+      // Nothing stored.
     }
-    // The header link (account-link.js) shows the email while signed in.
+  }
+
+  function signedInEmail() {
+    return account?.user()?.email || legacy?.email || ''
+  }
+
+  function signedIn() {
+    return Boolean(account?.user() || legacy)
+  }
+
+  function signInHref() {
+    const back = `${window.location.pathname}${window.location.search}`
+    return account ? account.signInUrl(back) : `/app/?return=${encodeURIComponent(back)}`
+  }
+
+  /** The header link (account-link.js) shows the email while signed in. */
+  function announce() {
     window.dispatchEvent(new Event('tradereplay-account-change'))
   }
 
   const ERRORS = {
     rate_limited: ['操作太频繁，请稍后再试。', 'Too many attempts. Wait a moment and try again.'],
-    invalid_email: ['请输入有效的邮箱地址。', 'Enter a valid email address.'],
-    email_delivery_failed: ['邮件发送失败，请稍后再试。', 'The email could not be sent. Try again later.'],
-    invalid_code: ['验证码不正确。', 'The code is incorrect.'],
-    challenge_expired: ['验证码已过期，请重新发送。', 'The code expired. Send a new one.'],
-    challenge_used: ['验证码已使用，请重新发送。', 'The code was already used. Send a new one.'],
-    too_many_attempts: ['错误次数太多，请重新发送验证码。', 'Too many wrong attempts. Send a new code.'],
-    invalid_verification: ['验证已失效，请重新发送验证码。', 'Verification expired. Send a new code.'],
-    verification_used: ['验证已失效，请重新发送验证码。', 'Verification expired. Send a new code.'],
-    account_not_found: ['这个邮箱还没有 TradeReplay 账号。请先在软件里用邮箱注册并成为终身会员。', 'This email has no TradeReplay account yet. Register in the app first.'],
+    network: ['连不上服务器，请检查网络后重试。', 'Could not reach the server. Check your network and try again.'],
     unauthorized: ['登录已过期，请重新登录。', 'Your sign-in expired. Sign in again.'],
     invalid_image: ['请上传 PNG、JPG 或 WebP 格式的收款码图片。', 'Upload the QR code as a PNG, JPG or WebP image.'],
     request_too_large: ['图片太大，请截取只包含收款码的区域。', 'The image is too large. Crop it to the QR code.'],
@@ -84,26 +98,47 @@
     }
   }
 
+  /** A request to the license Worker: through the shared address list when
+   *  the web version's code is here, else straight to the first name. */
+  function send(path, init) {
+    if (account && !PREVIEW_API) return account.fetch(path, init)
+    return fetch((PREVIEW_API || LEGACY_API) + path, init)
+  }
+
   async function call(path, body, { raw, contentType, query = '', binary = false } = {}) {
-    const headers = {}
-    if (session) headers.authorization = `Bearer ${session.token}`
-    headers['content-type'] = raw ? contentType : 'application/json'
-    const url = API + path + query
+    const web = account && account.user() ? account : null
     let response
     try {
-      response = await fetch(url, {
-        method: 'POST',
-        headers,
-        body: raw ?? JSON.stringify(body ?? {})
-      })
-    } catch {
-      throw new ApiError('network', 0)
+      const token = web ? await web.accessToken() : legacy?.token
+      if (!token) throw new ApiError('unauthorized', 401)
+      const request = (bearer) =>
+        send(path + query, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${bearer}`,
+            'content-type': raw ? contentType : 'application/json'
+          },
+          body: raw ?? JSON.stringify(body ?? {})
+        })
+      response = await request(token)
+      if (response.status === 401 && web) {
+        const renewed = await web.renewRejected(token)
+        if (!renewed) throw new ApiError('unauthorized', 401)
+        response = await request(renewed)
+      }
+    } catch (error) {
+      if (error instanceof ApiError) {
+        if (error.status === 401) signedOut()
+        throw error
+      }
+      // No answer, or the session could not be renewed for now.
+      throw new ApiError(error?.code === 'invalid_session' ? 'unauthorized' : 'network', 0)
     }
     if (binary && response.ok) return response.blob()
     const data = await response.json().catch(() => ({}))
     if (!response.ok || data.ok === false) {
       const code = data.error || `http_${response.status}`
-      if (response.status === 401 && session) signOut()
+      if (response.status === 401) signedOut()
       throw new ApiError(code, response.status)
     }
     return data
@@ -129,89 +164,78 @@
 
   // ── Sign-in ──────────────────────────────────────────────────────────
 
-  function showSignIn() {
-    $('signin').hidden = false
-    $('dashboard').hidden = true
-    $('email-form').hidden = Boolean(pendingSignIn)
-    $('code-form').hidden = !pendingSignIn
-  }
-
-  $('email-form').addEventListener('submit', async (event) => {
-    event.preventDefault()
-    const email = $('email').value.trim()
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      setMessage('signin-message', errorText('invalid_email'), 'error')
-      return
-    }
-    const deviceId = `web:${crypto.randomUUID()}`
-    $('send-code').disabled = true
-    setMessage('signin-message', L('正在发送…', 'Sending…'))
-    try {
-      const data = await call('/v2/auth/request-code', { email, purpose: 'sign_in', deviceId })
-      pendingSignIn = { email, deviceId, challengeId: data.challengeId }
-      showSignIn()
-      $('otp').value = ''
-      $('otp').focus()
-      setMessage('signin-message', L(`验证码已发送到 ${email}，请查看收件箱和垃圾邮件。`, `Code sent to ${email}. Check your inbox and spam folder.`), 'ok')
-    } catch (error) {
-      setMessage('signin-message', errorText(error.code), 'error')
-    } finally {
-      $('send-code').disabled = false
-    }
-  })
-
-  $('code-form').addEventListener('submit', async (event) => {
-    event.preventDefault()
-    const code = $('otp').value.replace(/\D/g, '')
-    if (!pendingSignIn || code.length !== 6) {
-      setMessage('signin-message', L('请输入 6 位验证码。', 'Enter the six-digit code.'), 'error')
-      return
-    }
-    $('verify').disabled = true
-    setMessage('signin-message', L('正在登录…', 'Signing in…'))
-    try {
-      const verified = await call('/v2/auth/verify-code', {
-        challengeId: pendingSignIn.challengeId,
-        code,
-        purpose: 'sign_in',
-        deviceId: pendingSignIn.deviceId
-      })
-      const signedIn = await call('/v2/web/complete', { verificationToken: verified.verificationToken })
-      saveSession({ token: signedIn.token, expiresAt: signedIn.expiresAt, email: signedIn.email })
-      pendingSignIn = null
-      setMessage('signin-message', '')
-      await loadDashboard()
-    } catch (error) {
-      setMessage('signin-message', errorText(error.code), 'error')
-    } finally {
-      $('verify').disabled = false
-    }
-  })
-
-  $('change-email').addEventListener('click', () => {
-    pendingSignIn = null
-    setMessage('signin-message', '')
-    showSignIn()
-  })
-
-  function signOut() {
-    saveSession(null)
+  function showSignIn(message) {
     summary = null
     for (const method of Object.keys(qrUrls)) {
       URL.revokeObjectURL(qrUrls[method])
       delete qrUrls[method]
     }
+    $('sign-in-link').href = signInHref()
+    $('signin').hidden = false
+    $('dashboard').hidden = true
+    setMessage('signin-message', message || '', message ? 'error' : undefined)
+  }
+
+  /** The server no longer accepts the sign-in this page used. */
+  function signedOut() {
+    if (!account?.user()) clearLegacySession()
+    announce()
+    showSignIn(errorText('unauthorized'))
+  }
+
+  /** Off to /app/ to sign in, once; false when the page should stay. */
+  function goSignIn() {
+    try {
+      const last = Number(window.sessionStorage.getItem(SIGN_IN_TRIP_KEY) || 0)
+      if (Date.now() - last < SIGN_IN_TRIP_MS) return false
+      window.sessionStorage.setItem(SIGN_IN_TRIP_KEY, String(Date.now()))
+    } catch {
+      return false
+    }
+    window.location.replace(signInHref())
+    return true
+  }
+
+  $('sign-in-link').addEventListener('click', () => {
+    try {
+      window.sessionStorage.setItem(SIGN_IN_TRIP_KEY, String(Date.now()))
+    } catch {
+      // Only guards against going round twice.
+    }
+  })
+
+  async function signOut() {
+    $('sign-out').disabled = true
+    try {
+      clearLegacySession()
+      await account?.signOut()
+    } finally {
+      $('sign-out').disabled = false
+    }
+    announce()
     showSignIn()
   }
 
-  $('sign-out').addEventListener('click', signOut)
+  $('sign-out').addEventListener('click', () => {
+    void signOut()
+  })
+
+  // Signed in or out in another tab, or in /app/.
+  account?.subscribe(() => {
+    announce()
+    if (account.user()) {
+      if ($('dashboard').hidden) void loadDashboard()
+    } else if (!legacy && !$('dashboard').hidden) {
+      showSignIn()
+    }
+  })
 
   // ── Dashboard ────────────────────────────────────────────────────────
 
   async function loadDashboard() {
     $('signin').hidden = true
     $('dashboard').hidden = false
-    $('account-email').textContent = session.email || ''
+    $('account-email').textContent = signedInEmail()
     setMessage('dashboard-message', L('正在加载…', 'Loading…'))
     try {
       const data = await call('/v2/referral/summary', {})
@@ -220,10 +244,7 @@
       render()
       await Promise.all(['alipay', 'wechat'].map(loadQr))
     } catch (error) {
-      if (error.status === 401) {
-        setMessage('signin-message', errorText('unauthorized'), 'error')
-        return
-      }
+      if (error.status === 401) return
       setMessage('dashboard-message', errorText(error.code), 'error')
     }
   }
@@ -488,6 +509,9 @@
     window.setTimeout(render, 0)
   })
 
-  if (session) loadDashboard()
-  else showSignIn()
+  if (signedIn()) {
+    void loadDashboard()
+  } else if (!account || !goSignIn()) {
+    showSignIn(account ? '' : errorText('service_unavailable'))
+  }
 })()

@@ -1,0 +1,15 @@
+# Response headers for the website's pages (Workers static assets).
+#
+# Content-Security-Policy: scripts only from this site and GoatCounter's
+# count.js; requests only to this site, GoatCounter and the account service
+# names the referral page uses (/app/account.js tries them in order, the same
+# list as the web version's src/shared/serviceAddresses/serviceAddressDefaults.ts
+# in the app repo; keep the two in step). No inline scripts: put page code in
+# public/scripts/. Inline style attributes stay allowed (page animations set
+# CSS variables with them).
+#
+# /app/ (the web version) is a separate Worker on its own route
+# (backend/web-host in the app repo), so none of this reaches it: its AI
+# mentor calls whatever provider address the user configures.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tradereplay.goatcounter.com; connect-src 'self' https://tradereplay.goatcounter.com https://license.tradereplay.dev https://api.tradereplay.dev https://id.tradereplay.dev https://id.trovelib.com https://dl.tradereplay.dev https://dl.trovelib.com; object-src 'none'; base-uri 'self'; form-action 'self'

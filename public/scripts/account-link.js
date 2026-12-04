@@ -1,23 +1,37 @@
 // Every page header carries a 登录 link to the referral back office. While
-// the visitor is signed in there (on this computer, until the sign-in
-// expires or they sign out), the link shows their email instead.
+// the visitor is signed in (on this computer, until the sign-in expires or
+// they sign out), the link shows their email instead.
+//
+// The site shares the web version's sign-in (/app/, session in
+// `tradereplay:web-account:v1`): signed in there is signed in here. The
+// referral page's own earlier sign-in still counts until it expires.
 (() => {
-  const SESSION_KEY = 'tradereplay-referral-session'
+  const WEB_SESSION_KEY = 'tradereplay:web-account:v1'
+  const LEGACY_SESSION_KEY = 'tradereplay-referral-session'
   const originals = new WeakMap()
 
-  function readSession() {
+  function readJson(key) {
     try {
-      const stored = JSON.parse(window.localStorage.getItem(SESSION_KEY) || 'null')
-      if (
-        stored &&
-        typeof stored.token === 'string' &&
-        typeof stored.email === 'string' &&
-        stored.expiresAt > Date.now()
-      ) {
-        return stored
-      }
+      return JSON.parse(window.localStorage.getItem(key) || 'null')
     } catch {
       // Storage is optional; the link simply says 登录.
+      return null
+    }
+  }
+
+  function readSession() {
+    const web = readJson(WEB_SESSION_KEY)
+    if (web && web.v === 1 && typeof web.email === 'string' && web.email && web.refreshTokenExpiresAt > Date.now()) {
+      return { email: web.email }
+    }
+    const legacy = readJson(LEGACY_SESSION_KEY)
+    if (
+      legacy &&
+      typeof legacy.token === 'string' &&
+      typeof legacy.email === 'string' &&
+      legacy.expiresAt > Date.now()
+    ) {
+      return { email: legacy.email }
     }
     return null
   }
@@ -67,6 +81,6 @@
   render()
   window.addEventListener('tradereplay-account-change', render)
   window.addEventListener('storage', (event) => {
-    if (event.key === SESSION_KEY || event.key === null) render()
+    if (event.key === WEB_SESSION_KEY || event.key === LEGACY_SESSION_KEY || event.key === null) render()
   })
 })()

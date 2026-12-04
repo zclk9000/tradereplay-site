@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隐私政策 — TradeReplay</title>
-  <meta name="description" content="TradeReplay 隐私政策：本地数据、授权激活、网站访问统计、用户自有备份与 Mentor AI。">
+  <meta name="description" content="TradeReplay 隐私政策：本地数据、授权激活、云同步、网页版、网站访问统计、用户自有备份与 Mentor AI。">
   <meta name="theme-color" content="#070b13">
   <link rel="icon" href="assets/brand/logo-dark.svg">
   <script src="scripts/theme.js?v=20260730-dark1"></script>
-  <script src="scripts/account-link.js?v=20261015-2" defer></script>
+  <script src="scripts/account-link.js?v=20261204-web1" defer></script>
   <script src="scripts/site-analytics.js?v=20260730-1" defer></script>
   <link rel="stylesheet" href="styles/legal-v10.css?v=20260729-1">
   <link rel="stylesheet" href="styles/theme.css?v=20261015-login8">
@@ -43,7 +43,7 @@
       <div class="legal-shell">
         <p class="legal-kicker">PRIVACY / 01</p>
         <h1 data-zh="隐私政策" data-en="Privacy Policy">隐私政策</h1>
-        <p class="legal-meta" data-content-text="legal.updated" data-zh="更新于 2026-07-30" data-en="Updated July 30, 2026">更新于 2026-07-30</p>
+        <p class="legal-meta" data-content-text="legal.privacyUpdated" data-zh="更新于 2026-12-04" data-en="Updated December 4, 2026">更新于 2026-12-04</p>
       </div>
     </section>
 
@@ -55,6 +55,8 @@
           <a href="#license">激活与购买</a>
           <a href="#market">行情下载</a>
           <a href="#backup">自有云备份</a>
+          <a href="#cloud">云同步</a>
+          <a href="#web">网页版</a>
           <a href="#ai">Mentor AI</a>
           <a href="#website">网站与支持</a>
           <a href="#control">你的控制权</a>
@@ -64,6 +66,8 @@
           <a href="#license">License & purchase</a>
           <a href="#market">Market downloads</a>
           <a href="#backup">User-owned backup</a>
+          <a href="#cloud">Cloud sync</a>
+          <a href="#web">Web version</a>
           <a href="#ai">Mentor AI</a>
           <a href="#website">Website & support</a>
           <a href="#control">Your controls</a>
@@ -133,34 +137,70 @@
           </div>
         </section>
 
-        <section class="legal-section" id="ai">
+        <section class="legal-section" id="cloud">
           <span class="legal-number">05</span>
+          <div class="legal-copy">
+            <div data-lang-block="zh">
+              <h2>云同步</h2>
+              <p>开通云服务后，你的训练存档、交易日志与笔记（含笔记图片）、交易系统和策略、自定义指标、标签、成就、真实账户与导入的交易记录，以及图表模板、快捷键、主题等偏好设置，会保存到 TradeReplay 云服务，让你在多台电脑和网页版之间接着练、接着复盘。行情 K 线和 Tick 不随同步上传，各设备按需要自行获取。</p>
+              <p>云端数据按同步空间分开保存，只有登录你的账号并加入该空间的设备才能读写；传输全程加密。我们只为提供同步保存这些数据，不用它们建立交易画像，也不出售或用于广告。</p>
+              <p>云服务到期后，同步暂停，电脑上的数据照常使用；云端数据继续为你保留 12 个月，期间续费即可接着同步。超过 12 个月未续费，云端数据会被删除。</p>
+            </div>
+            <div data-lang-block="en" hidden>
+              <h2>Cloud sync</h2>
+              <p>With the cloud service, your practice sessions, journals and notes (including note images), trading systems and strategies, custom indicators, tags, achievements, real accounts and imported trades, and preferences such as chart templates, shortcuts, and theme are kept in the TradeReplay cloud service, so you can pick up where you left off on another computer or in the web version. Market bars and ticks are not uploaded; each device fetches the market data it needs.</p>
+              <p>Cloud data is kept separately for each sync space. Only devices signed in to your account and added to that space can read or change it, and every transfer is encrypted. We keep this data to provide sync, never to build a trading profile, sell it, or show ads.</p>
+              <p>When the cloud service ends, sync pauses and everything on your computers keeps working. Your cloud data stays available for 12 months, and renewing within that time resumes sync. After 12 months without renewal, the cloud data is deleted.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="legal-section" id="web">
+          <span class="legal-number">06</span>
+          <div class="legal-copy">
+            <div data-lang-block="zh">
+              <h2>网页版</h2>
+              <p>网页版（tradereplay.dev/app/）的资料库保存在这台电脑的浏览器里，属于本网站自己的存储空间。开通云服务后，它与你的其他设备通过云同步保持一致。清除浏览器中本网站的数据，会删除这台电脑上的网页版资料库，已同步到云端的内容不受影响。</p>
+              <p>网页版打开图表时，会从我们的行情服务读取 K 线，并缓存在浏览器中，下次打开更快。</p>
+              <p>官网和网页版共用一次登录，登录凭据保存在本网站的浏览器存储中；在任意一处退出，两处都会退出。登录过的浏览器会作为一台网页设备出现在账号的设备列表里。网页版页面不加载访问统计。</p>
+            </div>
+            <div data-lang-block="en" hidden>
+              <h2>Web version</h2>
+              <p>The web version (tradereplay.dev/app/) keeps its library in this computer's browser, in this website's own storage. With the cloud service, it stays in step with your other devices through cloud sync. Clearing this website's data in the browser removes the web library from this computer; content already synced to the cloud stays.</p>
+              <p>When the web version opens a chart, it reads bars from our market data service and caches them in the browser so the next visit opens faster.</p>
+              <p>This website and the web version share one sign-in, kept in this website's browser storage. Signing out in either place signs you out of both. A browser you sign in with appears as a web device in your account's device list. Web version pages load no analytics.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="legal-section" id="ai">
+          <span class="legal-number">07</span>
           <div class="legal-copy">
             <div data-lang-block="zh">
               <h2>Mentor AI</h2>
               <p>Mentor AI 使用你提供的 API Key。启用后，你的问题以及软件为分析准备的交易统计或交易上下文会直接发送给你选择的 AI 服务商，不经过 TradeReplay 服务器。</p>
-              <p>API Key 保存在系统安全存储中。AI 服务商如何处理数据，适用其自己的隐私政策；你可以随时删除 Key 或停用 AI。</p>
+              <p>API Key 保存在系统安全存储中。在网页版中，API Key 只加密保存在你正在使用的浏览器里，不会上传到我们的服务器，也不会同步到其他设备；AI 请求从浏览器直接发往你设置的服务商地址。AI 服务商如何处理数据，适用其自己的隐私政策；你可以随时删除 Key 或停用 AI。</p>
             </div>
             <div data-lang-block="en" hidden>
               <h2>Mentor AI</h2>
               <p>Mentor AI uses an API key you provide. When enabled, your question and the trading statistics or trade context prepared for analysis go directly to your selected AI provider, not through a TradeReplay server.</p>
-              <p>The API key is kept in operating-system secure storage. Your provider's privacy policy applies to its processing, and you can delete the key or stop using AI at any time.</p>
+              <p>The API key is kept in operating-system secure storage. In the web version, the key is stored encrypted only in the browser you are using: it is never uploaded to our servers or synced to other devices, and AI requests go straight from the browser to the provider address you set. Your provider's privacy policy applies to its processing, and you can delete the key or stop using AI at any time.</p>
             </div>
           </div>
         </section>
 
         <section class="legal-section" id="website">
-          <span class="legal-number">06</span>
+          <span class="legal-number">08</span>
           <div class="legal-copy">
             <div data-lang-block="zh">
               <h2>网站与支持</h2>
-              <p>官网不要求注册账户，也不放置广告。我们使用 GoatCounter 进行不依赖 Cookie 的基础访问统计，用于了解页面访问量、来源、浏览器类别、设备尺寸和大致地区，并在官网公开显示累计访问次数。GoatCounter 不使用持久用户标识；统计请求由 GoatCounter 处理，适用其<a href="https://www.goatcounter.com/privacy" rel="noopener">隐私政策</a>。</p>
+              <p>浏览官网不需要注册账户，官网也不放置广告。我们使用 GoatCounter 进行不依赖 Cookie 的基础访问统计，用于了解页面访问量、来源、浏览器类别、设备尺寸和大致地区，并在官网公开显示累计访问次数。GoatCounter 不使用持久用户标识；统计请求由 GoatCounter 处理，适用其<a href="https://www.goatcounter.com/privacy" rel="noopener">隐私政策</a>。</p>
               <p>托管与安全服务可能按其基础设施规则处理访问日志。我们使用汇总统计改进页面内容、兼容性和加载性能，不用于建立个人交易或广告画像。</p>
               <p>当你通过邮件、QQ、企业微信、淘宝或 WHOP 联系我们时，我们会处理你主动提供的联系方式、订单信息和问题内容，用于售后与问题解决。</p>
             </div>
             <div data-lang-block="en" hidden>
               <h2>Website and support</h2>
-              <p>The website does not require an account or display advertising. We use GoatCounter for cookie-free, basic traffic analytics, including page views, referrers, browser category, viewport size, and approximate region, and publicly display the aggregate visit count. GoatCounter does not use persistent user identifiers; its <a href="https://www.goatcounter.com/privacy" rel="noopener">privacy policy</a> applies to analytics requests.</p>
+              <p>Browsing the website needs no account, and the website shows no advertising. We use GoatCounter for cookie-free, basic traffic analytics, including page views, referrers, browser category, viewport size, and approximate region, and publicly display the aggregate visit count. GoatCounter does not use persistent user identifiers; its <a href="https://www.goatcounter.com/privacy" rel="noopener">privacy policy</a> applies to analytics requests.</p>
               <p>Hosting and security providers may process access logs under their infrastructure policies. We use aggregate analytics to improve content, compatibility, and loading performance, not to build personal trading or advertising profiles.</p>
               <p>If you contact us by email, QQ, WeCom, Taobao, or Whop, we process the contact details, order information, and issue content you provide to deliver support.</p>
             </div>
@@ -168,15 +208,16 @@
         </section>
 
         <section class="legal-section" id="control">
-          <span class="legal-number">07</span>
+          <span class="legal-number">09</span>
           <div class="legal-copy">
             <div data-lang-block="zh">
               <h2>你的控制权</h2>
               <ul>
                 <li>在软件中删除或导出本地数据。</li>
                 <li>删除 AI Key、S3 凭据或停用相应功能。</li>
-                <li>通过设备解绑释放专业版激活名额。</li>
-                <li>联系 <a data-content-email="legal.supportEmail" href="mailto:zclk9000@me.com">zclk9000@me.com</a> 查询或删除我们持有的支持与授权联系信息；法律要求保留的交易记录除外。</li>
+                <li>在账号的设备列表中移除不再使用的电脑或浏览器，释放名额。</li>
+                <li>在浏览器中清除本网站的数据，删除这台电脑上的网页版资料库。</li>
+                <li>联系 <a data-content-email="legal.supportEmail" href="mailto:zclk9000@me.com">zclk9000@me.com</a> 查询或删除我们持有的支持与授权联系信息，或删除账号及其云端同步数据；法律要求保留的交易记录除外。</li>
               </ul>
             </div>
             <div data-lang-block="en" hidden>
@@ -184,8 +225,9 @@
               <ul>
                 <li>Delete or export local data in the app.</li>
                 <li>Remove AI keys or S3 credentials, or stop using those features.</li>
-                <li>Deactivate a device to release a Pro activation seat.</li>
-                <li>Contact <a data-content-email="legal.supportEmail" href="mailto:zclk9000@me.com">zclk9000@me.com</a> to request access to or deletion of support and license contact information we hold, except records we must retain by law.</li>
+                <li>Remove a computer or browser you no longer use from your account's device list to free its seat.</li>
+                <li>Clear this website's data in your browser to remove the web library from that computer.</li>
+                <li>Contact <a data-content-email="legal.supportEmail" href="mailto:zclk9000@me.com">zclk9000@me.com</a> to request access to or deletion of support and license contact information we hold, or to delete your account and its cloud sync data, except records we must retain by law.</li>
               </ul>
             </div>
           </div>

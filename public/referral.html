@@ -9,13 +9,15 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/brand/logo-dark.svg">
   <script src="scripts/theme.js?v=20260730-dark1"></script>
-  <script src="scripts/account-link.js?v=20261015-2" defer></script>
+  <script src="scripts/account-link.js?v=20261204-web1" defer></script>
   <script src="scripts/site-analytics.js?v=20260730-1" defer></script>
   <link rel="stylesheet" href="styles/legal-v10.css?v=20260729-1">
-  <link rel="stylesheet" href="styles/referral.css?v=20261015-five1">
+  <link rel="stylesheet" href="styles/referral.css?v=20261204-web1">
   <link rel="stylesheet" href="styles/theme.css?v=20261015-login8">
   <script src="scripts/legal-v10.js?v=20260729-1" defer></script>
-  <script src="scripts/referral.js?v=20261015-remember1" defer></script>
+  <!-- The web version's sign-in, shared with this site (window.TradeReplayAccount). -->
+  <script src="/app/account.js" defer></script>
+  <script src="scripts/referral.js?v=20261204-web1" defer></script>
 </head>
 <body
   data-page="referral"
@@ -47,25 +49,13 @@
     </section>
 
     <div class="legal-shell referral-shell">
-      <!-- Sign in with the account email: a six-digit code, no password. -->
+      <!-- One sign-in with the web version: /app/ signs in, then comes back here. -->
       <section class="referral-card referral-signin" id="signin" hidden>
         <h2 data-zh="登录账号" data-en="Sign in">登录账号</h2>
-        <p class="referral-muted" data-zh="使用在 TradeReplay 软件里登录的邮箱，我们会发送一个 6 位验证码。" data-en="Use the email you sign in to TradeReplay with. We will send you a six-digit code.">使用在 TradeReplay 软件里登录的邮箱，我们会发送一个 6 位验证码。</p>
-        <form class="referral-form" id="email-form" novalidate>
-          <label for="email" data-zh="邮箱" data-en="Email">邮箱</label>
-          <div class="referral-row">
-            <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
-            <button class="referral-button" type="submit" id="send-code" data-zh="发送验证码" data-en="Send code">发送验证码</button>
-          </div>
-        </form>
-        <form class="referral-form" id="code-form" novalidate hidden>
-          <label for="otp" data-zh="验证码" data-en="Verification code">验证码</label>
-          <div class="referral-row">
-            <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
-            <button class="referral-button" type="submit" id="verify" data-zh="登录" data-en="Sign in">登录</button>
-          </div>
-          <button class="referral-link" type="button" id="change-email" data-zh="换一个邮箱" data-en="Use another email">换一个邮箱</button>
-        </form>
+        <p class="referral-muted" data-zh="用 TradeReplay 账号的邮箱登录，官网和网页版共用这一次登录。" data-en="Sign in with your TradeReplay account email. This site and the web version share the sign-in.">用 TradeReplay 账号的邮箱登录，官网和网页版共用这一次登录。</p>
+        <div class="referral-form">
+          <a class="referral-button" id="sign-in-link" href="/app/?return=%2Freferral" data-zh="登录" data-en="Sign in">登录</a>
+        </div>
         <p class="referral-message" id="signin-message" role="status"></p>
       </section>
 

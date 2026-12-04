@@ -129,6 +129,10 @@
   filter: none;
 }
 
+a.referral-button {
+  text-decoration: none;
+}
+
 .referral-button-ghost {
   border-color: var(--line-strong);
   background: transparent;

@@ -7,6 +7,9 @@ const publicRoot = path.join(root, "public");
 const errors = [];
 const checkedReferences = new Set();
 const dynamicRoutes = new Set(["/api/site-visits"]);
+// The web version (/app/…, including /app/account.js that the referral page
+// loads) is published by its own Worker from the app repo, not from public/.
+const separatelyServedPrefixes = ["/app/"];
 const requiredPages = [
   "index.html",
   "futures.html",
@@ -34,6 +37,7 @@ function report(condition, message) {
 function isExternalOrDynamic(value) {
   return (
     dynamicRoutes.has(value.split(/[?#]/, 1)[0]) ||
+    separatelyServedPrefixes.some((prefix) => value.startsWith(prefix)) ||
     /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/|#|\?)/i.test(value)
   );
 }

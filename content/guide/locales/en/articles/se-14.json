@@ -1,0 +1,91 @@
+{
+  "id": "se-14",
+  "code": "SE-14",
+  "title": "Where cloud sync, the web version, and your AI key keep data",
+  "summary": "What the cloud keeps and for how long, and where the web library and AI key stay.",
+  "time": "4 min",
+  "level": "Data safety",
+  "tier": "Free / Pro",
+  "platform": "macOS / Windows",
+  "keywords": [
+    "cloud sync",
+    "web version",
+    "privacy",
+    "data retention",
+    "API key",
+    "browser",
+    "sign-in"
+  ],
+  "outcome": "You will know which data goes to the cloud, how long it is kept after the cloud service ends, and that the web library and AI key stay only in the browser on this computer.",
+  "before": [
+    "Cloud sync needs the cloud service. Without it, all your data stays on your own computers.",
+    "The web version is at tradereplay.dev/app/ and uses your TradeReplay account email to sign in."
+  ],
+  "sections": [
+    {
+      "id": "cloud-data",
+      "title": "1. What the cloud keeps",
+      "body": "<p>With the cloud service, the items below are kept in the TradeReplay cloud service, so you can pick up where you left off on another computer or in the web version.</p><p>Market bars and ticks are not uploaded; each device fetches the market data it needs.</p>",
+      "bullets": [
+        "Practice sessions, journals, and notes (including note images).",
+        "Trading systems, strategies, custom indicators, tags, and achievements.",
+        "Real accounts and imported trades.",
+        "Preferences such as chart templates, shortcuts, and theme."
+      ],
+      "callout": {
+        "tone": "security",
+        "title": "Kept only for sync",
+        "body": "<p>Cloud data is kept separately for each sync space. Only devices signed in to your account and added to that space can read or change it, and every transfer is encrypted. We never use it to build a trading profile, sell it, or show ads.</p>"
+      }
+    },
+    {
+      "id": "retention",
+      "title": "2. Kept for 12 months after the service ends",
+      "body": "<p>When the cloud service ends, sync pauses and everything on your computers keeps working. Your cloud data stays available for 12 months, and renewing within that time resumes sync without uploading again.</p><p>After 12 months without renewal, the cloud data is deleted. The libraries on your computers are not affected.</p>"
+    },
+    {
+      "id": "web-library",
+      "title": "3. The web library lives in this computer's browser",
+      "body": "<p>The web version keeps its library in the browser on the computer you are using, in this website's own storage. With the cloud service, it stays in step with your other devices through cloud sync.</p><p>When the web version opens a chart, it reads bars and caches them in the browser so the next visit opens faster. Web version pages load no analytics.</p>",
+      "callout": {
+        "tone": "warning",
+        "title": "Clearing site data removes the web library on this computer",
+        "body": "<p>Clearing this website's data in the browser deletes the web library on this computer. Content already synced to the cloud stays and comes back after you sign in again.</p>"
+      }
+    },
+    {
+      "id": "ai-key",
+      "title": "4. Your AI key is stored encrypted, only in this browser",
+      "body": "<p>When you set up Mentor AI in the web version, the API key is stored encrypted only in the browser you are using. It is never uploaded to our servers or synced to other devices, and AI requests go straight from the browser to the provider address you set.</p><p>On another computer or in another browser, enter the key again there. The desktop app keeps its key in operating-system secure storage.</p>",
+      "callout": {
+        "tone": "tip",
+        "title": "Remove it any time",
+        "body": "<p>Deleting the key in the Mentor AI settings removes it from the browser.</p>"
+      }
+    },
+    {
+      "id": "one-sign-in",
+      "title": "5. One sign-in for the website and the web version",
+      "body": "<p>Sign in on the website or in the web version and the other one is signed in too. Signing out in either place signs you out of both. The sign-in is kept in this website's browser storage.</p><p>A browser you sign in with appears as a web device in your account's device list, where you can remove it once you no longer use it.</p>"
+    }
+  ],
+  "success": [
+    "You know what syncs to the cloud and what stays on this computer.",
+    "You know cloud data is kept for 12 months after the service ends.",
+    "You know the web library and AI key stay in the current browser."
+  ],
+  "faq": [
+    {
+      "q": "Without the cloud service, does the web version upload my data?",
+      "a": "<p>No. Without the cloud service, the web library stays only in the browser on this computer.</p>"
+    },
+    {
+      "q": "Does cloud sync upload market data?",
+      "a": "<p>No. Bars and ticks are not uploaded; each device fetches the market data it needs.</p>"
+    },
+    {
+      "q": "Why do I enter the AI key again in another browser?",
+      "a": "<p>The key is stored encrypted only in the browser where you entered it. It never passes through our servers and does not travel with sync.</p>"
+    }
+  ]
+}

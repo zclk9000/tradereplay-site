@@ -137,10 +137,20 @@ The GoatCounter setting “Allow adding visitor counts on your website” must
 remain enabled for the public footer count. Localhost previews are never sent to
 GoatCounter.
 
-The Cloudflare routes `tradereplay.dev/*` and `www.tradereplay.dev/*` are
-managed in Cloudflare rather than by the GitHub Actions token. Keep route entries
-out of `wrangler.toml` and leave `workers_dev = false`; this lets routine content
-deployments update the existing Worker without requiring zone-route permissions.
+The Cloudflare route `tradereplay.dev/*` is managed in Cloudflare rather than by
+the GitHub Actions token. Keep route entries out of `wrangler.toml` and leave
+`workers_dev = false`; this lets routine content deployments update the existing
+Worker without requiring zone-route permissions.
+
+Two other Workers, deployed from the TradeReplay app repository
+(`tradereplay/backend/web-host/`), own neighbouring routes since 2026-12-04:
+
+- `tradereplay.dev/app` and `tradereplay.dev/app/*` → `tradereplay-web`, the web
+  version. The longer route wins over `tradereplay.dev/*`, so `public/` must not
+  contain an `app/` folder, and `_headers` here never reaches `/app/`.
+- `www.tradereplay.dev/*` → `tradereplay-www`, a 301 to `https://tradereplay.dev`
+  with the path and query kept. To undo it, point that route back at
+  `tradereplay-site` in the Cloudflare dashboard (Workers Routes).
 
 ## Validation checklist
 

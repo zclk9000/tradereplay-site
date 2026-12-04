@@ -180,6 +180,7 @@ if (data.support.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.support.email)
   errors.push("support.email 格式无效");
 }
 requireLocalized(data.legal.updated, "legal.updated");
+requireLocalized(data.legal.privacyUpdated, "legal.privacyUpdated");
 requireText(data.legal.supportEmail, "legal.supportEmail");
 if (data.legal.supportEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.legal.supportEmail)) {
   errors.push("legal.supportEmail 格式无效");
