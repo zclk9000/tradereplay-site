@@ -673,3 +673,135 @@ html[data-theme="light"] .changelog-body .tag-fix {
     display: inline;
   }
 }
+
+/* Signed in, the control opens the account menu: a small chevron says so. */
+.account-login-link.is-signed-in {
+  cursor: pointer;
+}
+
+.account-login-link.is-signed-in::after {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  margin: -3px 0 0 1px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.7;
+  transform: rotate(45deg);
+  transition: transform 200ms ease, margin 200ms ease;
+  content: "";
+}
+
+.account-login-link.is-signed-in[aria-expanded="true"]::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+/* The account menu (account-link.js): fixed under the control, so headers
+   keep their layout. Same surface as the edition switcher's menu. */
+.account-menu {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  min-width: 176px;
+  max-width: min(300px, calc(100vw - 16px));
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #172235, #101928);
+  box-shadow:
+    0 0 0 1px rgba(174, 195, 232, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 80px -20px rgba(0, 0, 0, 0.85);
+}
+
+.account-menu[hidden] {
+  display: none;
+}
+
+/* The control shows the email except on phones; there the menu does. */
+.account-menu-email {
+  display: none;
+  overflow: hidden;
+  padding: 8px 12px 6px;
+  color: #8592a6;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #d6dde9;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+}
+
+.account-menu-item:hover,
+.account-menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  outline: none;
+}
+
+.account-menu-item[aria-current="page"] {
+  background: rgba(75, 131, 247, 0.15);
+}
+
+.account-menu-item:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.account-menu-separator {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(160, 180, 214, 0.14);
+}
+
+html[data-theme="light"] .account-menu {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(35, 57, 88, 0.14),
+    0 24px 60px -20px rgba(15, 30, 60, 0.35);
+}
+
+html[data-theme="light"] .account-menu-item {
+  color: #24344d;
+}
+
+html[data-theme="light"] .account-menu-item:hover,
+html[data-theme="light"] .account-menu-item:focus-visible {
+  background: rgba(35, 57, 88, 0.06);
+  color: #0b1728;
+}
+
+html[data-theme="light"] .account-menu-item[aria-current="page"] {
+  background: rgba(47, 111, 237, 0.1);
+}
+
+html[data-theme="light"] .account-menu-email {
+  color: #66758a;
+}
+
+html[data-theme="light"] .account-menu-separator {
+  background: rgba(35, 57, 88, 0.12);
+}
+
+@media (max-width: 520px) {
+  .account-menu-email {
+    display: block;
+  }
+}

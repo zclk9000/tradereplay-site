@@ -5,9 +5,11 @@
 // (window.TradeReplayAccount, built from the app repo's
 // src/web/account/siteAccount.ts) shares the web version's session, renews it
 // with the same code and lock, and sends requests through the same list of
-// service addresses. Signed out, the page sends the visitor to /app/ to sign
-// in, and /app/ comes back here. Until the last ones expire (30 days from
-// 2026-12-04), a token from this page's own earlier sign-in still works.
+// service addresses. The page has no sign-in of its own: signed out, it
+// sends the visitor to /app/ to sign in, and /app/ comes back here. Signing
+// out here (or in the header menu, account-link.js) leaves the page's public
+// part. Until the last ones expire (30 days from 2026-12-04), a token from
+// this page's own earlier sign-in still works.
 (() => {
   const LEGACY_API = 'https://license.tradereplay.dev'
   const localPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname)
@@ -15,8 +17,8 @@
   const PREVIEW_API = localPreview && new URLSearchParams(window.location.search).get('api')
   const LEGACY_SESSION_KEY = 'tradereplay-referral-session'
   // Set just before sending the visitor to /app/ to sign in: coming back
-  // still signed out (it should not happen) shows the button instead of
-  // going round again.
+  // still signed out (Back from the sign-in, say) stays on the page instead
+  // of going round again; the header's 登录 is there.
   const SIGN_IN_TRIP_KEY = 'tradereplay-referral-sign-in-trip'
   const SIGN_IN_TRIP_MS = 60_000
   const MAX_QR_SIDE = 1000
@@ -66,6 +68,17 @@
   function signInHref() {
     const back = `${window.location.pathname}${window.location.search}`
     return account ? account.signInUrl(back) : `/app/?return=${encodeURIComponent(back)}`
+  }
+
+  /** The earlier sign-in was signed out elsewhere (the header menu). */
+  function forgetSignedOutLegacy() {
+    if (!legacy) return
+    try {
+      if (window.localStorage.getItem(LEGACY_SESSION_KEY)) return
+    } catch {
+      return
+    }
+    legacy = null
   }
 
   /** The header link (account-link.js) shows the email while signed in. */
@@ -164,23 +177,23 @@
 
   // ── Sign-in ──────────────────────────────────────────────────────────
 
-  function showSignIn(message) {
+  /** Signed out: the page's public part (introduction and rules) only. */
+  function showSignedOut(message) {
     summary = null
     for (const method of Object.keys(qrUrls)) {
       URL.revokeObjectURL(qrUrls[method])
       delete qrUrls[method]
     }
-    $('sign-in-link').href = signInHref()
-    $('signin').hidden = false
     $('dashboard').hidden = true
+    $('signin-message').hidden = !message
     setMessage('signin-message', message || '', message ? 'error' : undefined)
   }
 
-  /** The server no longer accepts the sign-in this page used. */
+  /** The server no longer accepts the sign-in this page used: sign in again. */
   function signedOut() {
     if (!account?.user()) clearLegacySession()
     announce()
-    showSignIn(errorText('unauthorized'))
+    if (!account || !goSignIn()) showSignedOut(errorText('unauthorized'))
   }
 
   /** Off to /app/ to sign in, once; false when the page should stay. */
@@ -196,14 +209,6 @@
     return true
   }
 
-  $('sign-in-link').addEventListener('click', () => {
-    try {
-      window.sessionStorage.setItem(SIGN_IN_TRIP_KEY, String(Date.now()))
-    } catch {
-      // Only guards against going round twice.
-    }
-  })
-
   async function signOut() {
     $('sign-out').disabled = true
     try {
@@ -213,7 +218,7 @@
       $('sign-out').disabled = false
     }
     announce()
-    showSignIn()
+    showSignedOut()
   }
 
   $('sign-out').addEventListener('click', () => {
@@ -226,14 +231,20 @@
     if (account.user()) {
       if ($('dashboard').hidden) void loadDashboard()
     } else if (!legacy && !$('dashboard').hidden) {
-      showSignIn()
+      showSignedOut()
     }
+  })
+
+  // Signed out in the header menu while only the earlier sign-in was here.
+  window.addEventListener('tradereplay-account-change', () => {
+    forgetSignedOutLegacy()
+    if (!signedIn() && !$('dashboard').hidden) showSignedOut()
   })
 
   // ── Dashboard ────────────────────────────────────────────────────────
 
   async function loadDashboard() {
-    $('signin').hidden = true
+    $('signin-message').hidden = true
     $('dashboard').hidden = false
     $('account-email').textContent = signedInEmail()
     setMessage('dashboard-message', L('正在加载…', 'Loading…'))
@@ -512,6 +523,6 @@
   if (signedIn()) {
     void loadDashboard()
   } else if (!account || !goSignIn()) {
-    showSignIn(account ? '' : errorText('service_unavailable'))
+    showSignedOut(account ? '' : errorText('service_unavailable'))
   }
 })()
