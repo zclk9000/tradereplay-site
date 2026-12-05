@@ -21,6 +21,7 @@
   let menu = null
   let menuOwner = null
   let signingOut = false
+  let accountLoading = null
 
   const english = () => document.documentElement.lang === 'en'
   const L = (zh, en) => (english() ? en : zh)
@@ -130,6 +131,7 @@
   function openMenu(owner, { focusFirst = false } = {}) {
     const session = readSession()
     if (!session) return
+    void loadAccount()
     menu ??= buildMenu()
     if (menuOwner && menuOwner !== owner) menuOwner.setAttribute('aria-expanded', 'false')
     menuOwner = owner
@@ -168,18 +170,27 @@
 
   // ── Sign-out ─────────────────────────────────────────────────────────
 
-  /** The web version's account code (window.TradeReplayAccount), loaded on
-   *  first use; the referral page has it already. */
+  /** The web version's account code (window.TradeReplayAccount), loaded once,
+   *  when the menu opens, so 退出登录 waits only for the sign-out request.
+   *  Loading it only installs the account object (no request). The referral
+   *  page has it already. A load that failed is tried again on the next call. */
   function loadAccount() {
     if (window.TradeReplayAccount) return Promise.resolve(window.TradeReplayAccount)
-    return new Promise((resolve) => {
+    accountLoading ??= new Promise((resolve) => {
       const script = document.createElement('script')
       script.src = ACCOUNT_SCRIPT
       script.async = true
       script.onload = () => resolve(window.TradeReplayAccount || null)
-      script.onerror = () => resolve(null)
+      script.onerror = () => {
+        script.remove()
+        resolve(null)
+      }
       document.head.append(script)
+    }).then((account) => {
+      if (!account) accountLoading = null
+      return account
     })
+    return accountLoading
   }
 
   /** Signs out here and in the web version (the same session). */
