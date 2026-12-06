@@ -3,6 +3,10 @@
     "zh": "更新于 2026-07-30",
     "en": "Updated July 30, 2026"
   },
+  "termsUpdated": {
+    "zh": "更新于 2026-12-06",
+    "en": "Updated December 6, 2026"
+  },
   "privacyUpdated": {
     "zh": "更新于 2026-12-04",
     "en": "Updated December 4, 2026"
@@ -13,8 +17,8 @@
     "en": "TradeReplay privacy policy covering local data, license activation, cloud sync, the web version, privacy-friendly website analytics, user-owned backups, and Mentor AI."
   },
   "termsDescription": {
-    "zh": "TradeReplay 服务条款：软件授权、允许用途、购买退款、数据与责任范围。",
-    "en": "TradeReplay terms covering software licensing, permitted use, purchases, refunds, data, and liability."
+    "zh": "TradeReplay 服务条款：软件授权与云服务、允许用途、购买退款、数据与责任范围。",
+    "en": "TradeReplay terms covering software licensing, cloud service, permitted use, purchases, refunds, data, and liability."
   },
   "refundDescription": {
     "zh": "TradeReplay Pro 数字授权退款政策。",
