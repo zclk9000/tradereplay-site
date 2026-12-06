@@ -1,15 +1,15 @@
 {
-  "version": "1.60.0",
-  "displayVersion": "v1.60.0",
-  "date": "2026-12-06",
+  "version": "1.60.20",
+  "displayVersion": "v1.60.20",
+  "date": "2026-12-07",
   "downloadIntro": {
-    "zh": "Windows 版已更新至 v1.60.0，Mac 版当前为 v1.59.90（Apple 芯片与 Intel 芯片两个安装包）。请选择与你的电脑匹配的安装包。",
-    "en": "Windows is now v1.60.0; the current Mac release is v1.59.90, in Apple silicon and Intel builds. Choose the installer that matches your computer."
+    "zh": "Windows 版已更新至 v1.60.20，Mac 版当前为 v1.59.90（Apple 芯片与 Intel 芯片两个安装包）。请选择与你的电脑匹配的安装包。",
+    "en": "Windows is now v1.60.20; the current Mac release is v1.59.90, in Apple silicon and Intel builds. Choose the installer that matches your computer."
   },
   "windows": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.60.0-Setup.exe",
-    "fileName": "TradeReplay-1.60.0-Setup.exe",
-    "installerLabel": ".exe · v1.60.0",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.60.20-Setup.exe",
+    "fileName": "TradeReplay-1.60.20-Setup.exe",
+    "installerLabel": ".exe · v1.60.20",
     "summary": {
       "zh": "适用于常见的 Intel 与 AMD 电脑，提供标准安装程序。",
       "en": "For common Intel and AMD PCs, delivered as a standard installer."
@@ -43,33 +43,58 @@
   "highlights": [
     {
       "type": "new",
-      "zh": "云同步：会员在「设置 → 账号与授权」打开云同步后，训练存档、交易日志、笔记、交易系统、自定义指标和标签在自己的几台电脑和网页版之间同步，在一台电脑上练到一半的存档，换到另一台电脑或网页版可以接着练，网页版上建的存档回到电脑上也能接着练。同步空间按名字区分，两个人共用一个账号时各用各的空间；账号卡片上新增「网页版 ↗」。",
-      "en": "Cloud sync: members turn it on in Settings → Account & License, and training archives, the trade journal, notes, trading systems, custom indicators and tags stay in step across their computers and the web version; an archive half-trained on one computer can be continued on another computer or on the web, and one started on the web carries on in the desktop app. Sync spaces go by name, so two people sharing an account each keep their own; the account card adds Web version ↗."
+      "zh": "新增 9 种图表类型：平均 K 线、空心 K 线、面积图、基准线、阶梯线、带标记线、HLC 区域、范围图、交易时段成交量分布。",
+      "en": "Nine new chart types: Heikin Ashi, hollow candles, area, baseline, step line, line with markers, HLC area, range bars and session volume profile."
     },
     {
       "type": "new",
-      "zh": "统计页可以只统计一段日期（按年 / 按月快选），也可以按品种、按多空筛选；统计明细改成盈亏、胜负、回撤与风险、效率四组卡片，新增盈利率、按日夏普比率、最大风险度等；统计大图可以按笔或按日查看，并带回撤图；交易系统统计可以按检查项对比结果。",
-      "en": "Statistics can cover a span of dates (with by-year and by-month picks) and filter by symbol and side; the detail list becomes four cards (P&L, wins and losses, drawdown and risk, efficiency) with return on capital, a daily Sharpe ratio, maximum risk and more; the large chart shows results per trade or per day with a drawdown chart; trading-system statistics compare results by checklist item."
-    },
-    {
-      "type": "new",
-      "zh": "外汇、加密货币下单面板可以按仓位价值（价值 $）下单，并显示实际杠杆；追踪止损可以按 R 设置；所有日期输入改用软件内的日历，日期旁显示星期几。",
-      "en": "FX and crypto order tickets can size by position value (Value $) and show the effective leverage; trailing stops can be set in R; every date field opens the app's own calendar and shows the weekday."
-    },
-    {
-      "type": "new",
-      "zh": "回放时按住单步键或工具栏的单步按钮，按播放速度连续前进；笔记里放大的图片可以缩放、拖动；分时图线条的颜色、粗细、线型和透明度可以在设置里调整；副屏图表窗口标题显示编号、品种和周期；国内期货新增氢氧化锂（LI）。",
-      "en": "Hold the step key or a toolbar step button to advance at the playback speed; enlarged note images zoom and pan; the intraday chart's lines get colour, width, dash and opacity settings; chart windows on other monitors show their number, symbol and timeframe in the title; Chinese futures add lithium hydroxide (LI)."
+      "zh": "新增两种三图布局：上 2 下 1、上 1 下 2，分隔线可拖动。",
+      "en": "Two new three-pane layouts, 2 top + 1 bottom and 1 top + 2 bottom, with draggable dividers."
     },
     {
       "type": "improved",
-      "zh": "新建训练的品种列表可以搜索；账单复盘和回测复盘的交易列表里可以直接打标签；Pine 策略回测按入场时的止损计算每笔交易的 R；恢复云备份时保留本机已有的行情数据；从另一台电脑拷贝过来的资料库文件夹可以直接打开；磁盘空间不足时提示是哪个盘、大约还需要多少空间。",
-      "en": "New session's symbol list has a search box; trades can be tagged straight from the statement and backtest replay trade lists; Pine strategy backtests give each trade its R from the entry's stop; restoring a cloud backup keeps the market data this computer already has; a library folder copied from another computer opens directly; a full disk is reported with its drive and roughly how much space is needed."
+      "zh": "交易系统在 K 线回放中自动开仓、规则加仓和平仓，改为按信号 K 线收盘价成交，成绩与公式回测一致。",
+      "en": "In bar replay, a trading system's automatic entries, rule-based adds and exits fill at the signal bar's close, so results match the formula backtest."
+    },
+    {
+      "type": "improved",
+      "zh": "网页版正在打开的存档，在电脑版打开时显示只读提示，避免两边同时修改。",
+      "en": "An archive that is open in the web version shows a read-only notice when opened in the desktop app, so the two are never edited at once."
+    },
+    {
+      "type": "improved",
+      "zh": "开启强磁铁画线时，第一个点落下前十字光标就显示吸附位置。",
+      "en": "With the strong magnet on, the crosshair shows where the first drawing point will snap before it is placed."
+    },
+    {
+      "type": "improved",
+      "zh": "隐藏「仓位和订单」后，「显示」菜单里的交易线开关同步显示为关闭。",
+      "en": "While positions and orders are hidden, the trade-line switches in the Show menu read off."
+    },
+    {
+      "type": "improved",
+      "zh": "终身云服务的账号不再显示「续费」。",
+      "en": "Accounts with lifetime cloud service no longer show Renew."
     },
     {
       "type": "fixed",
-      "zh": "回看过多年历史的训练存档、跨越多年的回测和复盘地图都能正常打开；斐波那契的两条线可以设成同一数值；开启磁吸时按住 Shift 拖动趋势线保持水平；Pine 脚本的倒序循环、补零格式、垂直延长线和变色 K 线正常显示；MT 实盘里稍晚送达的市价单按价格判断成交，平仓持续发送直到完成。",
-      "en": "Training archives scrolled back over several years, multi-year backtests and the replay map open normally; two Fibonacci levels can share a value; Shift keeps a dragged trend line level with the magnet on; Pine reverse loops, zero-padded formats, vertical extended lines and coloured bars display correctly; on live MT, a market order that arrives late is judged by price, and a close keeps going until it is done."
+      "zh": "隐藏的指标保留在图例中，点一下即可重新显示。",
+      "en": "Hidden indicators stay in the legend and come back with one click."
+    },
+    {
+      "type": "fixed",
+      "zh": "使用券商服务器时区的存档，在日线、周线、月线上显示完整历史，画线与 K 线对齐。",
+      "en": "Archives on the broker's server time zone show full history on daily, weekly and monthly charts, with drawings aligned to the bars."
+    },
+    {
+      "type": "fixed",
+      "zh": "云备份中途中断后，下次备份可自动恢复进行。",
+      "en": "After an interrupted cloud backup, the next backup carries on by itself."
+    },
+    {
+      "type": "fixed",
+      "zh": "恢复备份后重新加入同步空间，存档不再重复；之前多出的重复存档会自动合并。",
+      "en": "Joining a sync space again after restoring a backup no longer duplicates archives, and earlier duplicates are merged automatically."
     }
   ]
 }
