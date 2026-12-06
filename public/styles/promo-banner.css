@@ -1,0 +1,201 @@
+/* 双十二 promo bar (December 2026), shown by scripts/promo-banner.js.
+   The bar sits in the page flow above the header. The script decides in
+   <head> whether it shows (html[data-promo="on"]), so it is never drawn and
+   then removed. Its height is fixed (--promo-h) so the pages with a fixed
+   header can sit that header right under it before any script measures it.
+   Remove this file with the bar after the promo (see promo-banner.js). */
+
+:root {
+  --promo-h: 40px;
+}
+
+@media (max-width: 719px) {
+  :root {
+    --promo-h: 52px;
+  }
+}
+
+.promo-bar {
+  display: none;
+}
+
+html[data-promo="on"] .promo-bar {
+  --promo-bg: linear-gradient(90deg, #0d1830 0%, #132a52 50%, #0d1830 100%);
+  --promo-edge: rgba(101, 151, 255, 0.26);
+  --promo-ink: #e3e9f3;
+  --promo-accent: #8db1ff;
+  --promo-tag-bg: #4b83f7;
+  --promo-tag-ink: #ffffff;
+  --promo-close: #a7b2c3;
+  --promo-close-hover-bg: rgba(255, 255, 255, 0.08);
+  --promo-ring: #6597ff;
+
+  position: relative;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  height: var(--promo-h);
+  border-bottom: 1px solid var(--promo-edge);
+  background: var(--promo-bg);
+  color: var(--promo-ink);
+  font-family: "Manrope", "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="light"][data-promo="on"] .promo-bar {
+  --promo-bg: linear-gradient(90deg, #e6eefd 0%, #d9e6fd 50%, #e6eefd 100%);
+  --promo-edge: rgba(47, 111, 237, 0.22);
+  --promo-ink: #1b2a42;
+  --promo-accent: #2f6fed;
+  --promo-tag-bg: #2f6fed;
+  --promo-close: #4c5d73;
+  --promo-close-hover-bg: rgba(35, 57, 88, 0.08);
+  --promo-ring: #2f6fed;
+}
+
+.promo-bar-inner {
+  position: relative;
+  display: flex;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48px;
+}
+
+.promo-bar-link {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.promo-bar-link:focus-visible,
+.promo-bar-close:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--promo-ring);
+  outline-offset: 2px;
+}
+
+.promo-bar-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--promo-tag-bg);
+  color: var(--promo-tag-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  vertical-align: 1px;
+}
+
+.promo-bar-break {
+  display: none;
+}
+
+.promo-bar-more {
+  margin-left: 12px;
+  color: var(--promo-accent);
+  font-weight: 600;
+}
+
+.promo-bar-link:hover .promo-bar-more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.promo-bar-close {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--promo-close);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.promo-bar-close:hover {
+  background: var(--promo-close-hover-bg);
+  color: var(--promo-ink);
+}
+
+.promo-bar-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Phones: two fixed lines, the close button on the right. */
+@media (max-width: 719px) {
+  .promo-bar-inner {
+    justify-content: flex-start;
+    padding: 0 52px 0 16px;
+  }
+
+  .promo-bar-break {
+    display: inline;
+  }
+
+  .promo-bar-more {
+    margin-left: 10px;
+  }
+
+  .promo-bar-close {
+    right: 6px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 359px) {
+  html[data-promo="on"] .promo-bar {
+    font-size: 12px;
+  }
+
+  .promo-bar-tag {
+    margin-right: 6px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+/* Fixed headers sit under the bar and slide up with it as the page scrolls
+   (--promo-top, set by the script; before it runs the page is at the top). */
+html[data-promo="on"] .site-header,
+html[data-promo="on"] .changelog-site-header,
+html[data-promo="on"] .hc-header {
+  top: var(--promo-top, var(--promo-h));
+}
+
+@media (max-width: 900px) {
+  html[data-promo="on"] .site-nav {
+    top: calc(66px + var(--promo-top, var(--promo-h)));
+  }
+}
+
+@media (max-width: 980px) {
+  html[data-promo="on"] .hc-header-nav {
+    top: calc(72px + var(--promo-top, var(--promo-h)));
+  }
+}
+
+/* The edition chooser fills the screen; keep it to one screen with the bar. */
+html[data-promo="on"] .chooser-page .split {
+  min-height: calc(100vh - var(--promo-h));
+  min-height: calc(100svh - var(--promo-h));
+}
