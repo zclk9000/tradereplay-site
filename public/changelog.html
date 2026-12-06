@@ -237,12 +237,46 @@
 
   <main class="releases" id="releases">
 
+    <!-- v1.60.20 Windows -->
+    <article class="release">
+      <div class="release-head">
+        <span class="version">v1.60.20</span>
+        <span class="date">2026-12-07</span>
+        <span class="latest"><span class="lang-zh">最新 · Windows</span><span class="lang-en">Latest · Windows</span></span>
+      </div>
+      <ul class="lang-zh">
+        <li><span class="tag tag-new">新增</span><span>新增 9 种图表类型：平均 K 线、空心 K 线、面积图、基准线、阶梯线、带标记线、HLC 区域、范围图、交易时段成交量分布。</span></li>
+        <li><span class="tag tag-new">新增</span><span>新增两种三图布局：上 2 下 1、上 1 下 2，分隔线可拖动。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>交易系统在 K 线回放中自动开仓、规则加仓和平仓，改为按信号 K 线收盘价成交，成绩与公式回测一致。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>网页版正在打开的存档，在电脑版打开时显示只读提示，避免两边同时修改。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>开启强磁铁画线时，第一个点落下前十字光标就显示吸附位置。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>隐藏「仓位和订单」后，「显示」菜单里的交易线开关同步显示为关闭。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>终身云服务的账号不再显示「续费」。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>隐藏的指标保留在图例中，点一下即可重新显示。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>使用券商服务器时区的存档，在日线、周线、月线上显示完整历史，画线与 K 线对齐。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>云备份中途中断后，下次备份可自动恢复进行。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>恢复备份后重新加入同步空间，存档不再重复；之前多出的重复存档会自动合并。</span></li>
+      </ul>
+      <ul class="lang-en">
+        <li><span class="tag tag-new">New</span><span>Nine new chart types: Heikin Ashi, hollow candles, area, baseline, step line, line with markers, HLC area, range bars and session volume profile.</span></li>
+        <li><span class="tag tag-new">New</span><span>Two new three-pane layouts, 2 top + 1 bottom and 1 top + 2 bottom, with draggable dividers.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>In bar replay, a trading system's automatic entries, rule-based adds and exits fill at the signal bar's close, so results match the formula backtest.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>An archive that is open in the web version shows a read-only notice when opened in the desktop app, so the two are never edited at once.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>With the strong magnet on, the crosshair shows where the first drawing point will snap before it is placed.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>While positions and orders are hidden, the trade-line switches in the Show menu read off.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Accounts with lifetime cloud service no longer show Renew.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Hidden indicators stay in the legend and come back with one click.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Archives on the broker's server time zone show full history on daily, weekly and monthly charts, with drawings aligned to the bars.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>After an interrupted cloud backup, the next backup carries on by itself.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Joining a sync space again after restoring a backup no longer duplicates archives, and earlier duplicates are merged automatically.</span></li>
+      </ul>
+    </article>
+
     <!-- v1.60.0 Windows -->
     <article class="release" data-managed-latest-release>
       <div class="release-head">
         <span class="version" data-content-text="release.displayVersion">v1.60.0</span>
         <span class="date" data-content-text="release.date">2026-12-06</span>
-        <span class="latest"><span class="lang-zh">最新 · Windows</span><span class="lang-en">Latest · Windows</span></span>
       </div>
       <ul class="lang-zh" data-content-release-list="changelog-zh">
         <li><span class="tag tag-new">新增</span><span>云同步：会员在「设置 → 账号与授权」打开云同步后，训练存档、交易日志、笔记、交易系统、自定义指标和标签在自己的几台电脑和网页版之间同步，在一台电脑上练到一半的存档，换到另一台电脑或网页版可以接着练，网页版上建的存档回到电脑上也能接着练。同步空间按名字区分，两个人共用一个账号时各用各的空间；账号卡片上新增「网页版 ↗」。</span></li>
