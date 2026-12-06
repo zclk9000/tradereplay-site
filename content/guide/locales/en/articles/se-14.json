@@ -25,7 +25,7 @@
     {
       "id": "cloud-data",
       "title": "1. What the cloud keeps",
-      "body": "<p>With the cloud service, the items below are kept in the TradeReplay cloud service, so you can pick up where you left off on another of your computers.</p><p>Market bars and ticks are not uploaded; each device fetches the market data it needs. Settings such as chart templates, shortcuts, and theme do not sync; they stay on each computer.</p>",
+      "body": "<p>With the cloud service, the items below are kept in the TradeReplay cloud service, so you can pick up where you left off on another computer or in the web version.</p><p>Market bars and ticks are not uploaded; each device fetches the market data it needs. Settings such as chart templates, shortcuts, and theme do not sync; they stay on each computer.</p>",
       "bullets": [
         "Practice sessions, journals, and notes (including note images).",
         "Trading systems, strategies, custom indicators, tags, and achievements.",
@@ -45,11 +45,11 @@
     {
       "id": "web-library",
       "title": "3. The web library lives in this computer's browser",
-      "body": "<p>The web version keeps its library in the browser on the computer you are using, in this website's own storage. The web version does not sync with the desktop app yet, so archives made on the web stay in this browser.</p><p>When the web version opens a chart, it reads bars and caches them in the browser so the next visit opens faster. Web version pages load no analytics.</p>",
+      "body": "<p>The web version keeps its library in the browser on the computer you are using, in this website's own storage. With the cloud service, it stays in step with your other devices through cloud sync.</p><p>When the web version opens a chart, it reads bars and caches them in the browser so the next visit opens faster. Web version pages load no analytics.</p>",
       "callout": {
         "tone": "warning",
         "title": "Clearing site data removes the web library on this computer",
-        "body": "<p>Clearing this website's data in the browser deletes the web library on this computer. The web version does not sync to the cloud yet, so this content cannot be restored from the cloud.</p>"
+        "body": "<p>Clearing this website's data in the browser deletes the web library on this computer. Content already synced to the cloud stays and comes back after you sign in again.</p>"
       }
     },
     {
@@ -76,7 +76,7 @@
   "faq": [
     {
       "q": "Without the cloud service, does the web version upload my data?",
-      "a": "<p>No. The web version does not sync yet; its library stays only in the browser on this computer.</p>"
+      "a": "<p>No. Without the cloud service, the web library stays only in the browser on this computer.</p>"
     },
     {
       "q": "Does cloud sync upload market data?",

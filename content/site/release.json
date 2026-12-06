@@ -43,8 +43,8 @@
   "highlights": [
     {
       "type": "new",
-      "zh": "云同步：会员在「设置 → 账号与授权」打开云同步后，训练存档、交易日志、笔记、交易系统、自定义指标和标签在自己的几台电脑之间同步，在一台电脑上练到一半的存档，换到另一台电脑可以接着练。同步空间按名字区分，两个人共用一个账号时各用各的空间；账号卡片上新增「网页版 ↗」。",
-      "en": "Cloud sync: members turn it on in Settings → Account & License, and training archives, the trade journal, notes, trading systems, custom indicators and tags stay in step across their computers; an archive half-trained on one computer can be continued on another. Sync spaces go by name, so two people sharing an account each keep their own; the account card adds Web version ↗."
+      "zh": "云同步：会员在「设置 → 账号与授权」打开云同步后，训练存档、交易日志、笔记、交易系统、自定义指标和标签在自己的几台电脑和网页版之间同步，在一台电脑上练到一半的存档，换到另一台电脑或网页版可以接着练，网页版上建的存档回到电脑上也能接着练。同步空间按名字区分，两个人共用一个账号时各用各的空间；账号卡片上新增「网页版 ↗」。",
+      "en": "Cloud sync: members turn it on in Settings → Account & License, and training archives, the trade journal, notes, trading systems, custom indicators and tags stay in step across their computers and the web version; an archive half-trained on one computer can be continued on another computer or on the web, and one started on the web carries on in the desktop app. Sync spaces go by name, so two people sharing an account each keep their own; the account card adds Web version ↗."
     },
     {
       "type": "new",
