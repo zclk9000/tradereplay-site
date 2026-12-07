@@ -7124,3 +7124,17 @@ a.footer-utility:focus-visible {
     opacity: 0;
   }
 }
+
+/* Phone header on the futures page: brand, edition switch, menu, sign-in
+   and theme button share one row, so the gaps and the wordmark give way. */
+@media (max-width: 560px) {
+  body[data-page="home"] .header-inner {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  body[data-page="home"] .site-header .brand span {
+    display: none;
+  }
+}
