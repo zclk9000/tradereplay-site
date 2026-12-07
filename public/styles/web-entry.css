@@ -1,0 +1,427 @@
+/* Web app entry (/app/): header pill, the hero's primary button (客户端下载
+   is the secondary one beside it), the final call to action, the phone copy
+   button, the download-page strip and the chooser link. */
+
+.web-entry-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Header pill ─────────────────────────────────────────────────────── */
+
+.web-entry-nav {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 8px 0 12px;
+  border: 1px solid rgba(139, 181, 255, 0.72);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #5d91ff 0%, #477cf0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 8px 22px rgba(45, 101, 220, 0.22);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease, ease),
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.web-entry-nav .web-entry-icon {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+}
+
+.web-entry-nav:hover {
+  background: linear-gradient(180deg, #69a0ff 0%, #5086f5 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 26px rgba(45, 101, 220, 0.3);
+  transform: translateY(-1px);
+}
+
+.web-entry-nav:active {
+  transform: none;
+}
+
+.web-entry-nav:focus-visible {
+  outline: 2px solid var(--c-primary-hover);
+  outline-offset: 3px;
+}
+
+.web-entry-free {
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.web-entry-nav.is-compact {
+  padding-right: 12px;
+}
+
+.web-entry-nav.is-compact .web-entry-free,
+.web-entry-nav.is-hidden {
+  display: none;
+}
+
+.header-inner > .web-entry-nav {
+  margin-left: 8px;
+}
+
+.header-inner > .web-entry-nav + .account-login-link {
+  margin-left: 8px;
+}
+
+.header-actions > .web-entry-nav + .account-login-link {
+  margin-left: 0;
+}
+
+html[data-theme="light"] .web-entry-nav {
+  border-color: rgba(47, 111, 237, 0.85);
+  background: linear-gradient(180deg, #3d7cf5 0%, #2a66e0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px rgba(47, 111, 237, 0.2);
+}
+
+html[data-theme="light"] .web-entry-nav:hover {
+  background: linear-gradient(180deg, #4b87fa 0%, #2f6fed 100%);
+}
+
+/* ── Hero / final call to action ─────────────────────────────────────── */
+
+.hero-web-button,
+.hero-web-copy,
+.final-web-button {
+  gap: 9px;
+}
+
+.hero-copy .hero-actions .hero-web-button,
+.hero-copy .hero-actions .hero-web-copy {
+  border-color: rgba(139, 181, 255, 0.72);
+  background: linear-gradient(180deg, #5d91ff 0%, #477cf0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 34px rgba(45, 101, 220, 0.24);
+  color: #fff;
+}
+
+.hero-copy .hero-actions .hero-web-button:hover {
+  border-color: rgba(174, 207, 255, 0.9);
+  background: linear-gradient(180deg, #69a0ff 0%, #5086f5 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 18px 38px rgba(45, 101, 220, 0.3);
+}
+
+/* 客户端下载 is a secondary button now; its platform-icon divider follows. */
+.hero-download-button.button-secondary .button-platform-icons {
+  border-right-color: rgba(174, 195, 232, 0.24);
+}
+
+html[data-theme="light"] .hero-download-button.button-secondary .button-platform-icons {
+  border-right-color: rgba(35, 57, 88, 0.18);
+}
+
+/* ── Phones and tablets: the web app needs a computer ────────────────── */
+
+.hero-web-copy {
+  display: none;
+}
+
+.hero-copy .hero-actions .hero-web-copy {
+  width: auto;
+  min-width: 178px;
+  align-self: flex-start;
+  min-height: 58px;
+  padding: 8px 14px 8px 16px;
+  font: inherit;
+  text-align: left;
+}
+
+.web-entry-copy-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.web-entry-copy-text small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.web-entry-address {
+  font-family: var(--font-number);
+  letter-spacing: -0.01em;
+}
+
+.web-entry-copy-state {
+  position: relative;
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="light"] .download-web-strip .web-entry-copy-state {
+  background: rgba(8, 127, 140, 0.08);
+}
+
+.web-entry-copy-state svg {
+  grid-area: 1 / 1;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--ease, ease);
+}
+
+.web-entry-copy-state .is-done {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+[data-copied] .web-entry-copy-state .is-copy {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+[data-copied] .web-entry-copy-state .is-done {
+  opacity: 1;
+  transform: none;
+}
+
+.web-entry-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hero-web-button,
+  .final-web-button,
+  .web-entry-nav {
+    display: none;
+  }
+
+  .hero-copy .hero-actions .hero-web-copy {
+    display: inline-flex;
+  }
+}
+
+/* Narrow computer windows: the header keeps the brand, menu and sign-in. */
+@media (max-width: 600px) {
+  .web-entry-nav {
+    display: none;
+  }
+}
+
+/* ── Download page strip ─────────────────────────────────────────────── */
+
+.download-web-strip {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 16px 16px 18px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card, 18px);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(50, 190, 208, 0.1), transparent 46%),
+    var(--c-surface);
+}
+
+.download-web-strip-icon {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(50, 190, 208, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(50, 190, 208, 0.28);
+  color: #5fdbeb;
+}
+
+.download-web-strip-icon .web-entry-icon {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+}
+
+.download-web-strip-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.download-web-strip-text strong {
+  color: var(--c-ink);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.download-web-strip-text span {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+.download-web-strip .button {
+  flex: 0 0 auto;
+  gap: 8px;
+  margin-left: auto;
+  min-height: 44px;
+}
+
+.download-web-strip .button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.download-web-copy {
+  display: none;
+  min-height: 52px;
+  margin-left: auto;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--c-ink-soft);
+  cursor: pointer;
+  font: inherit;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+}
+
+html[data-theme="light"] .download-web-strip-icon {
+  background: rgba(8, 127, 140, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(8, 127, 140, 0.22);
+  color: #087f8c;
+}
+
+html[data-theme="light"] .download-web-strip {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(8, 127, 140, 0.07), transparent 46%),
+    var(--c-surface);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .download-web-strip .button {
+    display: none;
+  }
+
+  .download-web-copy {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .download-web-strip {
+    flex-wrap: wrap;
+  }
+
+  .download-web-strip .button,
+  .download-web-copy {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ── Edition chooser: a quiet second action on the futures half ─────── */
+
+.split-web {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(160, 180, 214, 0.22);
+  color: var(--ch-ink, #e8eef8);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.split-web .web-entry-icon {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  color: #7fb0ff;
+}
+
+.split-web:hover {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(127, 176, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.split-web:focus-visible {
+  outline: 2px solid #7fb0ff;
+  outline-offset: 3px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .split-web {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-entry-nav,
+  .web-entry-copy-state svg,
+  .split-web {
+    transition: none;
+  }
+}

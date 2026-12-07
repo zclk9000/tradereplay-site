@@ -23,6 +23,8 @@
   <script src="scripts/home-v9.js?v=20261015-login1" defer></script>
   <link rel="stylesheet" href="styles/promo-banner.css?v=20261206-1">
   <script src="scripts/promo-banner.js?v=20261206-1"></script>
+  <link rel="stylesheet" href="styles/web-entry.css?v=20261206-1">
+  <script src="scripts/web-entry.js?v=20261206-1" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
@@ -64,6 +66,12 @@
         <a href="#pricing" data-zh="版本对比" data-en="Free vs Pro">版本对比</a>
       </nav>
 
+      <a class="web-entry-nav" href="/app/" data-goatcounter-click="web-entry-header">
+        <svg class="web-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="M3 9h18M6.3 6.75h.01M8.8 6.75h.01"/></svg>
+        <span data-zh="网页版" data-en="Web app">网页版</span>
+        <b class="web-entry-free" data-zh="免费" data-en="Free">免费</b>
+      </a>
+
       <a class="account-login-link" data-same-tab href="/app/" data-zh="登录" data-en="Sign in">登录</a>
 
     </div>
@@ -86,7 +94,22 @@
           </p>
 
           <div class="hero-actions">
-            <a class="button hero-download-button"
+            <a class="button hero-web-button" href="/app/" data-goatcounter-click="web-entry-hero">
+              <svg class="web-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="M3 9h18M6.3 6.75h.01M8.8 6.75h.01"/></svg>
+              <span data-zh="网页版免费试用" data-en="Try the web app">网页版免费试用</span>
+            </a>
+            <button class="button hero-web-copy" type="button" data-web-entry-copy data-goatcounter-click="web-entry-hero-copy">
+              <svg class="web-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="M3 9h18M6.3 6.75h.01M8.8 6.75h.01"/></svg>
+              <span class="web-entry-copy-text">
+                <span data-zh="网页版免费试用" data-en="Try the web app">网页版免费试用</span>
+                <small><span data-zh="电脑打开" data-en="On a computer">电脑打开</span><span class="web-entry-address" data-web-entry-address>tradereplay.dev/app</span></small>
+              </span>
+              <span class="web-entry-copy-state" aria-hidden="true">
+                <svg class="is-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg>
+                <svg class="is-done" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+              </span>
+            </button>
+            <a class="button button-secondary hero-download-button"
               data-content-href="home.hero.primaryButton.href"
               href="download.html?lang=zh"
               data-href-zh="download.html?lang=zh"
@@ -1787,7 +1810,11 @@
           把规则写清楚，把决定放进 K 线，再让证据说话。
         </p>
         <div class="hero-actions">
-          <a class="button"
+          <a class="button final-web-button" href="/app/" data-goatcounter-click="web-entry-final">
+            <svg class="web-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="M3 9h18M6.3 6.75h.01M8.8 6.75h.01"/></svg>
+            <span data-zh="网页版免费试用" data-en="Try the web app">网页版免费试用</span>
+          </a>
+          <a class="button button-secondary"
             href="download.html?lang=zh"
             data-href-zh="download.html?lang=zh"
             data-href-en="download.html?lang=en"
