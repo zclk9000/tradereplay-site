@@ -5550,6 +5550,21 @@ html[lang="en"] .comparison-purchase-icon {
   display: none;
 }
 
+/* Overseas prices: a row only the English page shows (Taobao lists its own). */
+.comparison-en-only {
+  display: none;
+}
+
+html[lang="en"] .comparison-en-only {
+  display: table-row;
+}
+
+.comparison-price-list {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .comparison-action-wrap {
   display: flex;
   width: 100%;
