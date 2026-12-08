@@ -358,8 +358,10 @@ if (menu && menuButton) {
   })
 
   menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu))
+  // The menu button shows from 900px down, and from 1240px down in English;
+  // close the menu once the window is wide enough to hide it.
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) closeMenu()
+    if (getComputedStyle(menuButton).display === 'none') closeMenu()
   }, { passive: true })
 }
 

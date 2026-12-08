@@ -101,7 +101,9 @@ Chinese is the default for `tradereplay.dev`. A page picks its language from
 IP). Every header carries a language switch that names the language it switches
 to (EN / 中文). On the futures and download pages it sits beside the theme
 button. At 680px and below it becomes the last row of the menu, because the
-phone header row is full. The Chinese-only chooser's EN opens
+phone header row is full. English labels are longer, so English headers use
+the menu from 1240px down (Chinese from 900px). Below 1000px they also drop the
+edition menu, which only leads to Chinese-only pages. The Chinese-only chooser's EN opens
 `futures.html?lang=en`. The purchase button follows the page language: Chinese
 goes to Taobao, English to Whop.
 
