@@ -7153,3 +7153,45 @@ a.footer-utility:focus-visible {
     display: none;
   }
 }
+
+/* Language switch. In the header row it sits just before the theme button
+   (futures: after sign-in; download: first in the actions). The phone menu
+   carries its own row, shown only where the header has no room. */
+.header-inner > .site-language-switch {
+  margin-right: -12px;
+}
+
+.site-nav-language {
+  display: none;
+}
+
+/* Phones: the header row has no room for the switch (brand, edition switch,
+   menu, sign-in and theme button already fill it), so it becomes the last
+   row of the menu, set apart from the page links. */
+@media (max-width: 680px) {
+  .site-header .site-language-switch {
+    display: none;
+  }
+
+  .site-nav .site-nav-language {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    margin-top: 6px;
+    padding: 14px 10px;
+    border: 0;
+    border-top: 1px solid var(--c-line);
+    border-radius: 0;
+    background: none;
+    color: var(--c-body);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .site-nav .site-nav-language:hover {
+    color: var(--c-ink);
+  }
+}

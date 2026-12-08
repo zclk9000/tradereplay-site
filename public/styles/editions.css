@@ -357,7 +357,7 @@ html[data-theme="light"] .edition-menu:not(.is-stocks) small {
   margin-left: auto;
 }
 
-.chooser-nav > a:not(.account-login-link) {
+.chooser-nav > a:not(.account-login-link):not(.site-language-switch) {
   padding: 10px 12px;
   border-radius: 8px;
   color: var(--ch-body);
@@ -365,12 +365,17 @@ html[data-theme="light"] .edition-menu:not(.is-stocks) small {
   font-weight: 500;
 }
 
-.chooser-nav > a:not(.account-login-link):hover {
+.chooser-nav > a:not(.account-login-link):not(.site-language-switch):hover {
   background: rgba(255, 255, 255, 0.05);
   color: var(--ch-ink);
 }
 
 .chooser-nav .account-login-link {
+  margin-left: 8px;
+}
+
+/* The chooser is Chinese only; EN leads to the English futures page. */
+.chooser-nav .site-language-switch {
   margin-left: 8px;
 }
 
@@ -761,7 +766,7 @@ html[data-theme="light"] .edition-menu:not(.is-stocks) small {
     padding-inline: 20px;
   }
 
-  .chooser-nav > a:not(.account-login-link) {
+  .chooser-nav > a:not(.account-login-link):not(.site-language-switch) {
     display: none;
   }
 

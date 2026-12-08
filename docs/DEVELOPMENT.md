@@ -96,9 +96,14 @@ When replacing a recording:
 
 ## Language and regional entry
 
-Chinese is the default for `tradereplay.dev`. The current static implementation
-supports an English preview with `?lang=en` and stores no visible language
-switcher in the header.
+Chinese is the default for `tradereplay.dev`. A page picks its language from
+`?lang=`, then the visitor's saved choice, then the browser language (never the
+IP). Every header carries a language switch that names the language it switches
+to (EN / 中文). On the futures and download pages it sits beside the theme
+button. At 680px and below it becomes the last row of the menu, because the
+phone header row is full. The Chinese-only chooser's EN opens
+`futures.html?lang=en`. The purchase button follows the page language: Chinese
+goes to Taobao, English to Whop.
 
 The intended public English entry is `/en` for Whop traffic. IP-based routing
 may later select a default, but `/en` must remain a deterministic override.

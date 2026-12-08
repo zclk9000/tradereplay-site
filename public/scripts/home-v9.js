@@ -317,12 +317,37 @@ function setLanguage(language) {
   const description = document.querySelector('meta[name="description"]')
   if (description) description.content = localizedPageCopy.description
 
+  // Each switch names the language it switches to: EN / 中文 in the header,
+  // English / 中文 in the phone menu.
+  const toEnglish = currentLanguage === 'zh'
+  document.querySelectorAll('[data-language-switch]').forEach((button) => {
+    const long = button.dataset.languageSwitch === 'long'
+    button.textContent = toEnglish ? (long ? 'English' : 'EN') : '中文'
+    button.lang = toEnglish ? 'en' : 'zh-CN'
+    button.setAttribute('aria-label', toEnglish ? 'Switch to English' : '切换到中文')
+  })
+
   try {
     window.localStorage.setItem('tradereplay-language', currentLanguage)
   } catch {
     // The page remains usable without local storage.
   }
 }
+
+document.querySelectorAll('[data-language-switch]').forEach((button) => {
+  button.addEventListener('click', () => {
+    setLanguage(currentLanguage === 'zh' ? 'en' : 'zh')
+    // A ?lang= in the address would undo the switch on reload; follow it.
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', currentLanguage)
+      window.history.replaceState(window.history.state, '', url)
+    }
+    closeMenu()
+    // Header items change width with the language; let them refit.
+    window.dispatchEvent(new Event('resize'))
+  })
+})
 
 if (menu && menuButton) {
   menuButton.addEventListener('click', () => {
