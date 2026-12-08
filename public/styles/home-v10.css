@@ -7195,3 +7195,13 @@ a.footer-utility:focus-visible {
     color: var(--c-ink);
   }
 }
+
+/* English headers up to 1000px ran past the screen (phones below 390px, and
+   901-990px windows such as half of a 1920px screen). The edition menu only
+   leads to the A-share edition and the chooser, both Chinese only, so
+   English goes without it there. */
+@media (max-width: 1000px) {
+  html[lang="en"] .site-header .edition-switch {
+    display: none;
+  }
+}
