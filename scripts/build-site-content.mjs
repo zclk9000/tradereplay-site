@@ -146,6 +146,7 @@ requireLocalized(data.support.wecom?.button, "support.wecom.button");
 requireLocalImage(data.support.wecom.qrImage, "support.wecom.qrImage");
 requireLocalImage(data.support.wecom.iconImage, "support.wecom.iconImage");
 requireText(data.support.email, "support.email");
+requireText(data.support.overseasEmail, "support.overseasEmail");
 const videoTutorials = data.support.videoTutorials;
 if (!/^https:\/\/space\.bilibili\.com\/\d+\/?$/.test(videoTutorials?.channelUrl ?? "")) {
   errors.push("support.videoTutorials.channelUrl 必须是 B 站主页链接");
@@ -178,6 +179,9 @@ if (!Array.isArray(videoTutorials?.items)) {
 }
 if (data.support.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.support.email)) {
   errors.push("support.email 格式无效");
+}
+if (data.support.overseasEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.support.overseasEmail)) {
+  errors.push("support.overseasEmail 格式无效");
 }
 requireLocalized(data.legal.updated, "legal.updated");
 requireLocalized(data.legal.privacyUpdated, "legal.privacyUpdated");

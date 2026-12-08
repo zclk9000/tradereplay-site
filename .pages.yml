@@ -622,6 +622,11 @@ content:
             label: 支持邮箱
             type: string
             required: true
+          - name: overseasEmail
+            label: 英文页面支持邮箱
+            type: string
+            required: true
+            description: 英文页面（首页、支持页、隐私政策英文版）显示这个邮箱；中文页面显示上面的支持邮箱。
           - name: videoTutorials
             label: 下载页 B 站视频教程
             type: object

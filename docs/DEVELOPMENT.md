@@ -111,7 +111,10 @@ The intended public English entry is `/en` for Whop traffic. IP-based routing
 may later select a default, but `/en` must remain a deterministic override.
 Chinese copy may mention mainland-China sales and support channels. English copy
 must be written for overseas Whop customers and must not advertise unavailable
-channels.
+channels. Support follows the page language: Chinese pages show the QQ group,
+WeChat, the Bilibili video tutorials and `support.email`; English pages show an
+email card with `support.overseasEmail` (also the English privacy contact) and
+the guide, and hide QQ, WeChat and the Bilibili videos.
 
 ## Product and sales constraints
 

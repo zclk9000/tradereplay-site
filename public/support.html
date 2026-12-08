@@ -10,7 +10,7 @@
   <script src="scripts/theme.js?v=20260730-dark1"></script>
   <script src="scripts/account-link.js?v=20261205-menu2" defer></script>
   <script src="scripts/site-analytics.js?v=20260730-1" defer></script>
-  <link rel="stylesheet" href="styles/legal-v10.css?v=20260729-1">
+  <link rel="stylesheet" href="styles/legal-v10.css?v=20261208-support1">
   <link rel="stylesheet" href="styles/theme.css?v=20261205-menu1">
   <script src="scripts/site-content.generated.js" defer></script>
   <script src="scripts/site-content-runtime.js" defer></script>
@@ -84,7 +84,22 @@
           data-en="View guide">查看教程</a>
       </article>
 
-      <article class="support-panel">
+      <article class="support-panel support-en-only" lang="en">
+        <div class="support-panel-head">
+          <span class="support-panel-index">02</span>
+          <span class="support-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="7" y="11" width="34" height="26" rx="4" stroke="currentColor" stroke-width="2"/>
+              <path d="m10 15 14 10.5L38 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <h2>Email Support</h2>
+        <p>Activation, billing, refunds and bug reports. We usually reply within one business day.</p>
+        <a class="support-panel-action" data-content-email="support.overseasEmail" href="mailto:support@tradereplay.dev">support@tradereplay.dev</a>
+      </article>
+
+      <article class="support-panel support-cn-only">
         <div class="support-panel-head">
           <span class="support-panel-index">02</span>
           <span class="support-icon">
@@ -98,7 +113,7 @@
           data-zh="加入 Q 群" data-en="Join QQ group">加入 Q 群</a>
       </article>
 
-      <article class="support-panel">
+      <article class="support-panel support-cn-only">
         <div class="support-panel-head">
           <span class="support-panel-index">03</span>
           <span class="support-icon">
@@ -141,7 +156,8 @@
         </article>
         <article class="support-faq-item">
           <h3 data-zh="邮件" data-en="Email">邮件</h3>
-          <p><a data-content-email="support.email" href="mailto:zclk9000@me.com">zclk9000@me.com</a></p>
+          <p class="support-cn-only"><a data-content-email="support.email" href="mailto:zclk9000@me.com">zclk9000@me.com</a></p>
+          <p class="support-en-only"><a data-content-email="support.overseasEmail" href="mailto:support@tradereplay.dev">support@tradereplay.dev</a></p>
         </article>
       </div>
     </section>

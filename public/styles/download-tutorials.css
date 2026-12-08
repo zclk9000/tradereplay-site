@@ -168,3 +168,8 @@ html[lang="en"] .download-help-en-only { display: flex; }
   }
   .download-help { margin-top: 16px; }
 }
+/* The video tutorials are Chinese videos on Bilibili: Chinese page only. */
+html[lang="en"] .download-tutorials { display: none; }
+@media (min-width: 681px) and (max-width: 1439px) {
+  html[lang="en"] .download-help { grid-column: 1; }
+}

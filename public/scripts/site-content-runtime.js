@@ -170,6 +170,13 @@
     node.href = `mailto:${value}`;
   });
 
+  // A link card whose own text is not the address only takes the mailto href.
+  document.querySelectorAll("[data-content-mailto]").forEach((node) => {
+    const value = get(node.dataset.contentMailto);
+    if (typeof value !== "string" || !value) return;
+    node.href = `mailto:${value}`;
+  });
+
   document.querySelectorAll("[data-content-group-number]").forEach((node) => {
     const value = get(node.dataset.contentGroupNumber);
     if (typeof value !== "string" || !value) return;
