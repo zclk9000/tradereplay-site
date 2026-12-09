@@ -23,7 +23,7 @@ const content = Object.fromEntries(
 );
 content.home.pricing.purchaseUrl = {
   zh: content.home.pricing.taobaoUrl,
-  en: content.home.pricing.whopUrl,
+  en: content.home.pricing.whop365Url,
 };
 
 const bindingPattern =

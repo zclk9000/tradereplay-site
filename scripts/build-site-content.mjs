@@ -76,10 +76,12 @@ requireLocalized(data.home.pricing.title, "home.pricing.title");
 requireLocalized(data.home.pricing.proLicense, "home.pricing.proLicense");
 requireLocalized(data.home.pricing.purchaseLabel, "home.pricing.purchaseLabel");
 requireWebUrl(data.home.pricing.taobaoUrl, "home.pricing.taobaoUrl");
-requireWebUrl(data.home.pricing.whopUrl, "home.pricing.whopUrl");
+requireWebUrl(data.home.pricing.whop30Url, "home.pricing.whop30Url");
+requireWebUrl(data.home.pricing.whop365Url, "home.pricing.whop365Url");
+requireWebUrl(data.home.pricing.whop1825Url, "home.pricing.whop1825Url");
 data.home.pricing.purchaseUrl = {
   zh: data.home.pricing.taobaoUrl,
-  en: data.home.pricing.whopUrl,
+  en: data.home.pricing.whop365Url,
 };
 requireLocalized(data.home.finalCta.kicker, "home.finalCta.kicker");
 requireLocalized(data.home.finalCta.title, "home.finalCta.title");

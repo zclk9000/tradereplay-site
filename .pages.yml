@@ -445,8 +445,16 @@ content:
                 label: 中文购买链接（淘宝）
                 type: string
                 required: true
-              - name: whopUrl
-                label: 英文购买链接（Whop）
+              - name: whop30Url
+                label: 英文购买链接 · 30 天（Whop）
+                type: string
+                required: true
+              - name: whop365Url
+                label: 英文购买链接 · 1 年（Whop）
+                type: string
+                required: true
+              - name: whop1825Url
+                label: 英文购买链接 · 5 年（Whop）
                 type: string
                 required: true
           - name: finalCta

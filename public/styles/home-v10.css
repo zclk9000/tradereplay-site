@@ -5565,6 +5565,27 @@ html[lang="en"] .comparison-en-only {
   gap: 3px;
 }
 
+/* English buyers pick one of the three Whop plans; Chinese buyers keep the
+   single Taobao button. */
+.comparison-en-buy {
+  display: none;
+}
+
+html[lang="en"] .comparison-zh-buy {
+  display: none;
+}
+
+html[lang="en"] .comparison-en-buy {
+  display: flex;
+  width: min(100%, 280px);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comparison-en-buy .button {
+  width: 100%;
+}
+
 .comparison-action-wrap {
   display: flex;
   width: 100%;

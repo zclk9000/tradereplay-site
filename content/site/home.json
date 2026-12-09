@@ -244,7 +244,9 @@
       "en": "Buy activation code"
     },
     "taobaoUrl": "https://item.taobao.com/item.htm?ft=t&id=1057429929671",
-    "whopUrl": "https://whop.com/checkout/plan_olbLjPDDkUzDf"
+    "whop30Url": "https://whop.com/checkout/plan_9IizBAigksyQd",
+    "whop365Url": "https://whop.com/checkout/plan_AW9VIzI3wHwyM",
+    "whop1825Url": "https://whop.com/checkout/plan_As7fmdT16oSe6"
   },
   "finalCta": {
     "kicker": {
