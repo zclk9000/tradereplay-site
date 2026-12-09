@@ -114,7 +114,11 @@ must be written for overseas Whop customers and must not advertise unavailable
 channels. Support follows the page language: Chinese pages show the QQ group,
 WeChat, the Bilibili video tutorials and `support.email`; English pages show an
 email card with `support.overseasEmail` (also the English privacy contact) and
-the guide, and hide QQ, WeChat and the Bilibili videos.
+the guide, and hide QQ, WeChat and the Bilibili videos. English pages also get
+a Chatwoot live-chat bubble (`public/scripts/support-chat.js`) once
+`support.overseasChatToken` holds the Chatwoot website token; empty means no
+chat. The SDK loads only when a page shows English, and switching to Chinese
+closes and hides it. Chatwoot's address is allowed in `public/_headers`.
 
 ## Product and sales constraints
 

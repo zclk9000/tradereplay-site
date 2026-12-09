@@ -8,8 +8,12 @@
 # public/scripts/. Inline style attributes stay allowed (page animations set
 # CSS variables with them).
 #
+# Chatwoot (app.chatwoot.com) runs the English pages' live chat: its loader
+# script, the chat window's frame and its message connection. The address is
+# CHAT_ORIGIN in public/scripts/support-chat.js; change both together.
+#
 # /app/ (the web version) is a separate Worker on its own route
 # (backend/web-host in the app repo), so none of this reaches it: its AI
 # mentor calls whatever provider address the user configures.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tradereplay.goatcounter.com; connect-src 'self' https://tradereplay.goatcounter.com https://license.tradereplay.dev https://api.tradereplay.dev https://id.tradereplay.dev https://id.trovelib.com https://dl.tradereplay.dev https://dl.trovelib.com; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://gc.zgo.at https://app.chatwoot.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tradereplay.goatcounter.com; frame-src 'self' https://app.chatwoot.com; connect-src 'self' https://tradereplay.goatcounter.com https://app.chatwoot.com wss://app.chatwoot.com https://license.tradereplay.dev https://api.tradereplay.dev https://id.tradereplay.dev https://id.trovelib.com https://dl.tradereplay.dev https://dl.trovelib.com; object-src 'none'; base-uri 'self'; form-action 'self'

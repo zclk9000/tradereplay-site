@@ -183,6 +183,9 @@ if (data.support.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.support.email)
 if (data.support.overseasEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.support.overseasEmail)) {
   errors.push("support.overseasEmail 格式无效");
 }
+if (data.support.overseasChatToken && !/^[A-Za-z0-9]{8,64}$/.test(data.support.overseasChatToken)) {
+  errors.push("support.overseasChatToken 只能是 Chatwoot 的 Website Token（字母和数字）");
+}
 requireLocalized(data.legal.updated, "legal.updated");
 requireLocalized(data.legal.privacyUpdated, "legal.privacyUpdated");
 requireText(data.legal.supportEmail, "legal.supportEmail");
