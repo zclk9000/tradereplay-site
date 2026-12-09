@@ -5593,6 +5593,107 @@ html[lang="en"] .comparison-en-buy {
   justify-content: center;
 }
 
+/* English pre-sale answers under the Free vs Pro table. */
+.comparison-en-note {
+  margin: 2px 0 0;
+  color: var(--c-muted);
+  font-size: 11px;
+  font-weight: 520;
+  text-align: center;
+}
+
+.purchase-en-details {
+  display: none;
+}
+
+html[lang="en"] .purchase-en-details {
+  display: block;
+  margin-top: 34px;
+}
+
+.purchase-faq-title {
+  margin: 0 0 14px;
+  color: var(--c-ink);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.purchase-tour {
+  max-width: 820px;
+  margin: 0 0 22px;
+}
+
+.purchase-tour video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: #05080d;
+}
+
+.purchase-tour figcaption {
+  margin-top: 8px;
+  color: var(--c-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.purchase-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.purchase-faq-item {
+  padding: 16px 18px;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-surface);
+}
+
+.purchase-faq dt {
+  margin: 0 0 6px;
+  color: var(--c-ink);
+  font-size: 13.5px;
+  font-weight: 620;
+  line-height: 1.4;
+}
+
+.purchase-faq dd {
+  margin: 0;
+  color: var(--c-body);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.purchase-faq a,
+.purchase-disclaimer a {
+  color: var(--c-primary);
+  text-decoration: none;
+}
+
+.purchase-faq a:hover,
+.purchase-disclaimer a:hover {
+  text-decoration: underline;
+}
+
+.purchase-disclaimer {
+  max-width: 860px;
+  margin: 18px 0 0;
+  color: var(--c-muted);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 680px) {
+  .purchase-faq {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Download page */
 
 .download-page {
