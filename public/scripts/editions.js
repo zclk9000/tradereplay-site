@@ -6,16 +6,30 @@
 //   that alone: shared links and search engines keep seeing the chooser.
 // - Old links into the former homepage still land on the futures homepage,
 //   which is where that content now lives: any link with a section anchor
-//   (/#pricing, /#whop, …) and any English link (/?lang=en). The chooser has
-//   no anchors of its own, and it is Chinese only.
+//   (/#pricing, /#whop, …). The chooser has no anchors of its own.
+// - The chooser is Chinese only and the stocks edition sells only in China, so
+//   a visitor whose page language is English goes straight to the futures
+//   homepage. The language is picked as on every page: ?lang=, then the saved
+//   choice, then the browser language. Someone who picked 中文 keeps the chooser.
 // - The edition switcher in a page header opens and closes its menu.
 (() => {
   const STORAGE_KEY = 'tradereplay-edition'
+
+  function chooserLanguage() {
+    const query = new URLSearchParams(window.location.search).get('lang')
+    if (query === 'zh' || query === 'en') return query
+    try {
+      const saved = window.localStorage.getItem('tradereplay-language')
+      if (saved === 'zh' || saved === 'en') return saved
+    } catch {
+      // Storage is optional; fall back to the browser language.
+    }
+    return window.navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
+  }
   const page = document.documentElement.dataset.edition
 
   if (page === 'chooser') {
-    const params = new URLSearchParams(window.location.search)
-    if (params.get('lang') === 'en' || window.location.hash.length > 1) {
+    if (chooserLanguage() === 'en' || window.location.hash.length > 1) {
       window.location.replace(`futures.html${window.location.search}${window.location.hash}`)
       return
     }
