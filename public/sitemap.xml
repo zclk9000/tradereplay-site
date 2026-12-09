@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages for search engines. Bilingual pages are listed in each language
+     (?lang=en, ?lang=zh) and without one (follows the browser), each naming
+     the others; the same links are in the pages' <head>. Keep in step with
+     docs/PROJECT_STRUCTURE.md when a page is added or removed. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tradereplay.dev/futures?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/futures?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/futures?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/futures"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/futures?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/futures?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/futures?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/futures"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/futures</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/futures?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/futures?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/futures"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/download?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/download?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/download?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/download"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/download?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/download?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/download?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/download"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/download</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/download?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/download?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/download"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/guide?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/guide?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/guide?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/guide"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/guide?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/guide?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/guide?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/guide"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/guide?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/guide?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/guide"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/changelog?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/changelog?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/changelog?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/changelog?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/changelog?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/changelog?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/changelog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/changelog?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/changelog?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/support?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/support?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/support?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/support"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/support?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/support?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/support?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/support"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/support?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/support?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/support"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/privacy?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/privacy?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/privacy?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/privacy"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/privacy?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/privacy?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/privacy?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/privacy"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/privacy?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/privacy?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/privacy"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/terms?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/terms?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/terms?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/terms"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/terms?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/terms?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/terms?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/terms"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/terms?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/terms?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/terms"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/refund?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/refund?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/refund?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/refund"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/refund?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/refund?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/refund?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/refund"/>
+  </url>
+  <url>
+    <loc>https://tradereplay.dev/refund</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tradereplay.dev/refund?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tradereplay.dev/refund?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tradereplay.dev/refund"/>
+  </url>
+  <url><loc>https://tradereplay.dev/compare</loc></url>
+  <url><loc>https://tradereplay.dev/stocks</loc></url>
+</urlset>

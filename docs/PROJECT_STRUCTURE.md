@@ -42,6 +42,8 @@
 | `public/terms.html` | `/terms.html` | 使用条款 |
 | `public/refund.html` | `/refund.html` | 退款政策 |
 | `public/compare.html` | `/compare` | 英文对比页：TradeReplay、FX Replay、TradingView 回放（只有英文，`data-pinned-language="en"`） |
+| `public/sitemap.xml` | `/sitemap.xml` | 给搜索引擎的页面清单（已提交 Google Search Console）。中英双语页各列 `?lang=en`、`?lang=zh` 和不带参数三个地址并互相标注；加页、删页时同步改这里和页面 `<head>` 里的 `hreflang` |
+| `public/robots.txt` | `/robots.txt` | 全部允许抓取，指向 sitemap。Cloudflare 会在前面加它自己的内容信号注释 |
 
 ## `public/` 内部索引
 
