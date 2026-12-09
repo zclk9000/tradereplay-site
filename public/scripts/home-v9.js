@@ -259,7 +259,14 @@ function startHeroPriceReplay() {
   heroPriceReplayTimer = window.setTimeout(advancePriceLine, 820)
 }
 
+// A page written in one language only (compare.html) pins it with
+// <html data-pinned-language="en">: no switch, and the visitor's saved
+// choice for the other pages is left alone.
+const pinnedLanguage = document.documentElement.dataset.pinnedLanguage
+
 function getInitialLanguage() {
+  if (pinnedLanguage === 'zh' || pinnedLanguage === 'en') return pinnedLanguage
+
   const queryLanguage = new URLSearchParams(window.location.search).get('lang')
   if (queryLanguage === 'zh' || queryLanguage === 'en') return queryLanguage
 
@@ -326,6 +333,8 @@ function setLanguage(language) {
     button.lang = toEnglish ? 'en' : 'zh-CN'
     button.setAttribute('aria-label', toEnglish ? 'Switch to English' : '切换到中文')
   })
+
+  if (pinnedLanguage) return
 
   try {
     window.localStorage.setItem('tradereplay-language', currentLanguage)

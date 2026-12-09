@@ -21,6 +21,7 @@ const requiredPages = [
   "privacy.html",
   "terms.html",
   "refund.html",
+  "compare.html",
 ];
 
 function walk(directory) {

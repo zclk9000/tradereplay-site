@@ -41,6 +41,7 @@
 | `public/privacy.html` | `/privacy.html` | 隐私政策 |
 | `public/terms.html` | `/terms.html` | 使用条款 |
 | `public/refund.html` | `/refund.html` | 退款政策 |
+| `public/compare.html` | `/compare` | 英文对比页：TradeReplay、FX Replay、TradingView 回放（只有英文，`data-pinned-language="en"`） |
 
 ## `public/` 内部索引
 

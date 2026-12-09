@@ -5680,6 +5680,21 @@ html[lang="en"] .purchase-en-details {
   text-decoration: underline;
 }
 
+.purchase-compare {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.purchase-compare a {
+  color: var(--c-primary);
+  text-decoration: none;
+}
+
+.purchase-compare a:hover {
+  text-decoration: underline;
+}
+
 .purchase-disclaimer {
   max-width: 860px;
   margin: 18px 0 0;
