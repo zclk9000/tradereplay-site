@@ -65,9 +65,15 @@
     return Boolean(account?.user() || legacy)
   }
 
+  /** The web version opens in this page's language (see account-link.js). */
   function signInHref() {
     const back = `${window.location.pathname}${window.location.search}`
-    return account ? account.signInUrl(back) : `/app/?return=${encodeURIComponent(back)}`
+    const url = new URL(
+      account ? account.signInUrl(back) : `/app/?return=${encodeURIComponent(back)}`,
+      window.location.origin
+    )
+    url.searchParams.set('lang', document.documentElement.lang === 'en' ? 'en' : 'zh')
+    return `${url.pathname}${url.search}${url.hash}`
   }
 
   /** The earlier sign-in was signed out elsewhere (the header menu). */

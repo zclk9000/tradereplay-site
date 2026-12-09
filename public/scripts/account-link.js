@@ -6,6 +6,8 @@
 //
 // - Signed out: 登录 opens that sign-in, which comes back to the page the
 //   visitor was on (/app/?return=<this page>).
+// - Every link into the web version opens it in this page's language
+//   (/app/?lang=en|zh); the web version takes that once, for this browser.
 // - Signed in: the control shows the account email and opens a small menu:
 //   网页版, 推荐返利, 退出登录. The web version's address appears only here,
 //   to signed-in visitors, until it is announced.
@@ -25,6 +27,7 @@
 
   const english = () => document.documentElement.lang === 'en'
   const L = (zh, en) => (english() ? en : zh)
+  const pageLanguage = () => (english() ? 'en' : 'zh')
 
   function readJson(key) {
     try {
@@ -55,7 +58,18 @@
   /** The web version's sign-in, coming back to this page. */
   function signInUrl() {
     const back = `${window.location.pathname}${window.location.search}${window.location.hash}`
-    return `${APP_PATH}?return=${encodeURIComponent(back)}`
+    return `${APP_PATH}?return=${encodeURIComponent(back)}&lang=${pageLanguage()}`
+  }
+
+  /** The header pill, hero and chooser links into the web version carry this
+   *  page's language too. Run again when the language changes. */
+  function updateAppLinks() {
+    document.querySelectorAll('a[href^="/app/"]').forEach((link) => {
+      const url = new URL(link.getAttribute('href'), window.location.origin)
+      if (url.searchParams.get('lang') === pageLanguage()) return
+      url.searchParams.set('lang', pageLanguage())
+      link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`)
+    })
   }
 
   // ── Menu ─────────────────────────────────────────────────────────────
@@ -112,6 +126,7 @@
     menu.querySelector('.account-menu-email').textContent = session.email
     const web = menu.querySelector('[data-action="web"]')
     web.textContent = L('网页版', 'Web version')
+    web.href = `${APP_PATH}?lang=${pageLanguage()}`
     const referral = menu.querySelector('[data-action="referral"]')
     referral.textContent = L('推荐返利', 'Referral rewards')
     referral.href = `/referral?lang=${english() ? 'en' : 'zh'}`
@@ -304,6 +319,12 @@
   }
 
   render()
+  updateAppLinks()
+  // The language switch rewrites <html lang> (home-v9.js, legal-v10.js…).
+  new MutationObserver(() => {
+    render()
+    updateAppLinks()
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
   window.addEventListener('tradereplay-account-change', render)
   window.addEventListener('storage', (event) => {
     if (event.key === WEB_SESSION_KEY || event.key === LEGACY_SESSION_KEY || event.key === null) render()
