@@ -8,4 +8,6 @@ workers_dev = false
 directory = "./public"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*"]
+# Pages go through worker/index.mjs too, which gives ?lang=en links an
+# English <title> and preview tags; the asset folders skip the Worker.
+run_worker_first = ["/*", "!/assets/*", "!/data/*", "!/guide-assets/*", "!/scripts/*", "!/styles/*"]

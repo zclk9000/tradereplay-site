@@ -154,6 +154,18 @@ The GoatCounter setting “Allow adding visitor counts on your website” must
 remain enabled for the public footer count. Localhost previews are never sent to
 GoatCounter.
 
+## English link previews
+
+Link previews (Quora, Reddit, chat apps) read a page's `<title>` and meta tags
+without running its scripts, and every bilingual page ships with Chinese ones.
+So pages also go through `worker/index.mjs` (`run_worker_first` in
+`wrangler.toml`; the asset folders skip it). For a `?lang=en` link it swaps in
+the English title and description the page keeps on
+`<body data-title-en data-description-en>`, sets `<html lang="en">`, and adds
+`og:title` / `og:description` where the page has none. Links without
+`?lang=en` are served unchanged. A new bilingual page needs those two body
+attributes; share English links with `?lang=en`.
+
 The Cloudflare route `tradereplay.dev/*` is managed in Cloudflare rather than by
 the GitHub Actions token. Keep route entries out of `wrangler.toml` and leave
 `workers_dev = false`; this lets routine content deployments update the existing
