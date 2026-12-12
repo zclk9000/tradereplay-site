@@ -242,14 +242,72 @@ data-description-en="What's new in each release of TradeReplay — Mac &amp; Win
 
   <main class="releases" id="releases">
 
-    <!-- v1.60.20 Mac and Windows -->
+    <!-- v1.60.30 Mac and Windows -->
     <article class="release" data-managed-latest-release>
       <div class="release-head">
-        <span class="version" data-content-text="release.displayVersion">v1.60.20</span>
-        <span class="date" data-content-text="release.date">2026-12-07</span>
+        <span class="version" data-content-text="release.displayVersion">v1.60.30</span>
+        <span class="date" data-content-text="release.date">2026-12-13</span>
         <span class="latest"><span class="lang-zh">最新 · Mac / Windows</span><span class="lang-en">Latest · Mac / Windows</span></span>
       </div>
       <ul class="lang-zh" data-content-release-list="changelog-zh">
+        <li><span class="tag tag-new">新增</span><span>新增 30 个 USDT 永续合约（BTC、ETH、SOL 等），按交易所的价格精度、下单步长和手续费成交，会员可用。</span></li>
+        <li><span class="tag tag-new">新增</span><span>个人设置跟随账号同步：主题、图表外观、快捷键、交易线样式、收藏和画线模板等，在多台电脑和网页版之间保持一致；窗口布局等本机设置留在各自电脑上。</span></li>
+        <li><span class="tag tag-new">新增</span><span>已登录的电脑版点「网页版」，打开即是登录状态。</span></li>
+        <li><span class="tag tag-new">新增</span><span>MT 实盘图表显示财经事件，包括未来两周即将公布的事件。</span></li>
+        <li><span class="tag tag-new">新增</span><span>EA 同步的交易自动补齐 K 线：每次同步到新交易，自动从 MT5 取回所需 K 线，交易预览直接可看。</span></li>
+        <li><span class="tag tag-new">新增</span><span>选中交易新增「选中交易聚光」和「手数与盈亏标签」两个开关，在「图表显示」菜单和「交易与历史」标题栏；按 V 切换标签，按住 V 只看 K 线。</span></li>
+        <li><span class="tag tag-new">新增</span><span>交易标记默认按多空方向着色（默认主题为蓝 / 橙），与 K 线颜色一眼区分；可在 设置 → 图表 → 交易线 改回「K 线涨跌」。</span></li>
+        <li><span class="tag tag-new">新增</span><span>交易系统的规则可拖动排序；核对清单再点一次已选答案即可清除，长规则自动换行。</span></li>
+        <li><span class="tag tag-new">新增</span><span>收藏的画线工具可在收藏栏中拖动排序。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>图表时区默认「自动（按品种）」：国内期货用北京时间，MT 品种用交易服务器时间，USDT 永续用 UTC；已手动选择的时区保持不变。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>复盘控制点速度最低可调到 ×1（实时）。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>持仓盈亏比按开仓时的止损计算；止损移到保本后显示「保本」。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>开启云同步时，打开存档无需等待上传完成，打开更快。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>标签保留输入时的大小写；交易列表按列宽显示尽可能多的标签。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>MT 实盘的季线、年线显示完整历史，日线及以上周期的时间轴显示日期。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>MT 账户显示未连接的原因；EA 有新版本时提示更新。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>数据补进来以后，正在练的存档能接着往后播，单步和时间跳转都能到达新数据；参考品种补到数据后自动恢复。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>周期列表在窄窗口和周期较多时完整显示，可滚动选择。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>带指标的图表切换周期时显示正常。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>在另一台电脑上连接 EA 时，自动接续已有的 MT 账户，交易记录保持唯一。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>窄窗口下，画线收藏栏不再盖住旁边的面板。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>Mentor AI 提问更稳定，不再偶尔提示消息无效；出错提示跟随界面语言。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>MT 补数据时与已有 K 线接续，中间不再留空档。</span></li>
+      </ul>
+      <ul class="lang-en" data-content-release-list="changelog-en">
+        <li><span class="tag tag-new">New</span><span>30 USDT perpetuals (BTC, ETH, SOL and more), filled on the exchange's price ticks, order steps and fees, for members.</span></li>
+        <li><span class="tag tag-new">New</span><span>Personal settings follow your account: theme, chart look, shortcuts, trade-line styles, favourites, drawing templates and more stay the same on every computer and on the web. Window layout and other per-computer settings stay on each computer.</span></li>
+        <li><span class="tag tag-new">New</span><span>Web version from a signed-in desktop app opens already signed in.</span></li>
+        <li><span class="tag tag-new">New</span><span>Live MetaTrader charts show economic events, including those due in the next two weeks.</span></li>
+        <li><span class="tag tag-new">New</span><span>Trades synced by the EA get their K-lines automatically: each sync fetches the bars they need from MT5, so the trade preview is ready to view.</span></li>
+        <li><span class="tag tag-new">New</span><span>Two switches for the selected trade, Spotlight the selected trade and Lot and P&amp;L tags, in the Chart display menu and the Trades &amp; history title bar. V flips the tags; hold V to see the candles only.</span></li>
+        <li><span class="tag tag-new">New</span><span>Trade marks are coloured by direction by default (blue / orange on the default theme), apart from the candle colours. Switch back to Candle colours in Settings → Chart → Trade lines.</span></li>
+        <li><span class="tag tag-new">New</span><span>Trading-system rules can be dragged into a new order. In the checklist, clicking the chosen answer again clears it, and long rules wrap.</span></li>
+        <li><span class="tag tag-new">New</span><span>Favourite drawing tools can be dragged into a new order on the favourites bar.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Chart time zone defaults to Auto (by instrument): CN futures on Beijing time, MetaTrader symbols on the trading server's clock, USDT perpetuals on UTC. A time zone you picked yourself stays.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Control-point replay speed now goes down to ×1 (real time).</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>An open position's reward:risk is measured from its opening stop; a stop moved to breakeven reads Breakeven.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>With cloud sync on, archives open without waiting for uploads, so they open faster.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Tags keep the capitals you type, and the trades list shows as many tags as the column width holds.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Live MetaTrader quarter and year charts show full history, and day-or-longer charts label the time axis with dates.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>MetaTrader accounts show why the EA is not connected, and prompt you when a newer EA is available.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>When new data comes in, the archive you are practising plays on past its old end: stepping and time jumps reach the new bars, and reference symbols come back on their own once their data is in.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>The period list shows in full in narrow windows and scrolls when there are many periods.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Charts with indicators switch periods smoothly.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Connecting the EA on another computer continues the existing MetaTrader account, so each trade is listed once.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>In narrow windows the favourite drawing tools bar no longer covers the panel beside it.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Mentor AI answers reliably and no longer sometimes reports an invalid message; its error messages follow the app language.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>MetaTrader data fills join the bars you already have, with no gap in between.</span></li>
+      </ul>
+    </article>
+
+    <!-- v1.60.20 -->
+    <article class="release">
+      <div class="release-head">
+        <span class="version">v1.60.20</span>
+        <span class="date">2026-12-07</span>
+      </div>
+      <ul class="lang-zh">
         <li><span class="tag tag-new">新增</span><span>新增 9 种图表类型：平均 K 线、空心 K 线、面积图、基准线、阶梯线、带标记线、HLC 区域、范围图、交易时段成交量分布。</span></li>
         <li><span class="tag tag-new">新增</span><span>新增两种三图布局：上 2 下 1、上 1 下 2，分隔线可拖动。</span></li>
         <li><span class="tag tag-improve">优化</span><span>交易系统在 K 线回放中自动开仓、规则加仓和平仓，改为按信号 K 线收盘价成交，成绩与公式回测一致。</span></li>
@@ -262,7 +320,7 @@ data-description-en="What's new in each release of TradeReplay — Mac &amp; Win
         <li><span class="tag tag-fix">修复</span><span>云备份中途中断后，下次备份可自动恢复进行。</span></li>
         <li><span class="tag tag-fix">修复</span><span>恢复备份后重新加入同步空间，存档不再重复；之前多出的重复存档会自动合并。</span></li>
       </ul>
-      <ul class="lang-en" data-content-release-list="changelog-en">
+      <ul class="lang-en">
         <li><span class="tag tag-new">New</span><span>Nine new chart types: Heikin Ashi, hollow candles, area, baseline, step line, line with markers, HLC area, range bars and session volume profile.</span></li>
         <li><span class="tag tag-new">New</span><span>Two new three-pane layouts, 2 top + 1 bottom and 1 top + 2 bottom, with draggable dividers.</span></li>
         <li><span class="tag tag-improve">Improved</span><span>In bar replay, a trading system's automatic entries, rule-based adds and exits fill at the signal bar's close, so results match the formula backtest.</span></li>

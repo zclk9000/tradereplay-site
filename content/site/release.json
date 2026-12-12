@@ -1,15 +1,15 @@
 {
-  "version": "1.60.20",
-  "displayVersion": "v1.60.20",
-  "date": "2026-12-07",
+  "version": "1.60.30",
+  "displayVersion": "v1.60.30",
+  "date": "2026-12-13",
   "downloadIntro": {
-    "zh": "Mac 与 Windows 版均已更新至 v1.60.20，Mac 版提供 Apple 芯片与 Intel 芯片两个安装包。请选择与你的电脑匹配的安装包。",
-    "en": "Mac and Windows are now v1.60.20, and Mac comes in Apple silicon and Intel builds. Choose the installer that matches your computer."
+    "zh": "Mac 与 Windows 版均已更新至 v1.60.30，Mac 版提供 Apple 芯片与 Intel 芯片两个安装包。请选择与你的电脑匹配的安装包。",
+    "en": "Mac and Windows are now v1.60.30, and Mac comes in Apple silicon and Intel builds. Choose the installer that matches your computer."
   },
   "windows": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.60.20-Setup.exe",
-    "fileName": "TradeReplay-1.60.20-Setup.exe",
-    "installerLabel": ".exe · v1.60.20",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.60.30-Setup.exe",
+    "fileName": "TradeReplay-1.60.30-Setup.exe",
+    "installerLabel": ".exe · v1.60.30",
     "summary": {
       "zh": "适用于常见的 Intel 与 AMD 电脑，提供标准安装程序。",
       "en": "For common Intel and AMD PCs, delivered as a standard installer."
@@ -20,9 +20,9 @@
     }
   },
   "mac": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.60.20-arm64.dmg",
-    "fileName": "TradeReplay-1.60.20-arm64.dmg",
-    "installerLabel": ".dmg · v1.60.20",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.60.30-arm64.dmg",
+    "fileName": "TradeReplay-1.60.30-arm64.dmg",
+    "installerLabel": ".dmg · v1.60.30",
     "summary": {
       "zh": "适用于 Apple 芯片与 Intel 芯片的 Mac，以 DMG 磁盘映像安装。",
       "en": "For Apple silicon and Intel Macs, delivered as a DMG disk image."
@@ -32,8 +32,8 @@
       "en": "Download for Apple silicon"
     },
     "intel": {
-      "url": "https://dl.tradereplay.dev/TradeReplay-1.60.20-x64.dmg",
-      "fileName": "TradeReplay-1.60.20-x64.dmg",
+      "url": "https://dl.tradereplay.dev/TradeReplay-1.60.30-x64.dmg",
+      "fileName": "TradeReplay-1.60.30-x64.dmg",
       "button": {
         "zh": "下载 Intel 芯片版",
         "en": "Download for Intel"
@@ -43,58 +43,118 @@
   "highlights": [
     {
       "type": "new",
-      "zh": "新增 9 种图表类型：平均 K 线、空心 K 线、面积图、基准线、阶梯线、带标记线、HLC 区域、范围图、交易时段成交量分布。",
-      "en": "Nine new chart types: Heikin Ashi, hollow candles, area, baseline, step line, line with markers, HLC area, range bars and session volume profile."
+      "zh": "新增 30 个 USDT 永续合约（BTC、ETH、SOL 等），按交易所的价格精度、下单步长和手续费成交，会员可用。",
+      "en": "30 USDT perpetuals (BTC, ETH, SOL and more), filled on the exchange's price ticks, order steps and fees, for members."
     },
     {
       "type": "new",
-      "zh": "新增两种三图布局：上 2 下 1、上 1 下 2，分隔线可拖动。",
-      "en": "Two new three-pane layouts, 2 top + 1 bottom and 1 top + 2 bottom, with draggable dividers."
+      "zh": "个人设置跟随账号同步：主题、图表外观、快捷键、交易线样式、收藏和画线模板等，在多台电脑和网页版之间保持一致；窗口布局等本机设置留在各自电脑上。",
+      "en": "Personal settings follow your account: theme, chart look, shortcuts, trade-line styles, favourites, drawing templates and more stay the same on every computer and on the web. Window layout and other per-computer settings stay on each computer."
+    },
+    {
+      "type": "new",
+      "zh": "已登录的电脑版点「网页版」，打开即是登录状态。",
+      "en": "Web version from a signed-in desktop app opens already signed in."
+    },
+    {
+      "type": "new",
+      "zh": "MT 实盘图表显示财经事件，包括未来两周即将公布的事件。",
+      "en": "Live MetaTrader charts show economic events, including those due in the next two weeks."
+    },
+    {
+      "type": "new",
+      "zh": "EA 同步的交易自动补齐 K 线：每次同步到新交易，自动从 MT5 取回所需 K 线，交易预览直接可看。",
+      "en": "Trades synced by the EA get their K-lines automatically: each sync fetches the bars they need from MT5, so the trade preview is ready to view."
+    },
+    {
+      "type": "new",
+      "zh": "选中交易新增「选中交易聚光」和「手数与盈亏标签」两个开关，在「图表显示」菜单和「交易与历史」标题栏；按 V 切换标签，按住 V 只看 K 线。",
+      "en": "Two switches for the selected trade, Spotlight the selected trade and Lot and P&L tags, in the Chart display menu and the Trades & history title bar. V flips the tags; hold V to see the candles only."
+    },
+    {
+      "type": "new",
+      "zh": "交易标记默认按多空方向着色（默认主题为蓝 / 橙），与 K 线颜色一眼区分；可在 设置 → 图表 → 交易线 改回「K 线涨跌」。",
+      "en": "Trade marks are coloured by direction by default (blue / orange on the default theme), apart from the candle colours. Switch back to Candle colours in Settings → Chart → Trade lines."
+    },
+    {
+      "type": "new",
+      "zh": "交易系统的规则可拖动排序；核对清单再点一次已选答案即可清除，长规则自动换行。",
+      "en": "Trading-system rules can be dragged into a new order. In the checklist, clicking the chosen answer again clears it, and long rules wrap."
+    },
+    {
+      "type": "new",
+      "zh": "收藏的画线工具可在收藏栏中拖动排序。",
+      "en": "Favourite drawing tools can be dragged into a new order on the favourites bar."
     },
     {
       "type": "improved",
-      "zh": "交易系统在 K 线回放中自动开仓、规则加仓和平仓，改为按信号 K 线收盘价成交，成绩与公式回测一致。",
-      "en": "In bar replay, a trading system's automatic entries, rule-based adds and exits fill at the signal bar's close, so results match the formula backtest."
+      "zh": "图表时区默认「自动（按品种）」：国内期货用北京时间，MT 品种用交易服务器时间，USDT 永续用 UTC；已手动选择的时区保持不变。",
+      "en": "Chart time zone defaults to Auto (by instrument): CN futures on Beijing time, MetaTrader symbols on the trading server's clock, USDT perpetuals on UTC. A time zone you picked yourself stays."
     },
     {
       "type": "improved",
-      "zh": "网页版正在打开的存档，在电脑版打开时显示只读提示，避免两边同时修改。",
-      "en": "An archive that is open in the web version shows a read-only notice when opened in the desktop app, so the two are never edited at once."
+      "zh": "复盘控制点速度最低可调到 ×1（实时）。",
+      "en": "Control-point replay speed now goes down to ×1 (real time)."
     },
     {
       "type": "improved",
-      "zh": "开启强磁铁画线时，第一个点落下前十字光标就显示吸附位置。",
-      "en": "With the strong magnet on, the crosshair shows where the first drawing point will snap before it is placed."
+      "zh": "持仓盈亏比按开仓时的止损计算；止损移到保本后显示「保本」。",
+      "en": "An open position's reward:risk is measured from its opening stop; a stop moved to breakeven reads Breakeven."
     },
     {
       "type": "improved",
-      "zh": "隐藏「仓位和订单」后，「显示」菜单里的交易线开关同步显示为关闭。",
-      "en": "While positions and orders are hidden, the trade-line switches in the Show menu read off."
+      "zh": "开启云同步时，打开存档无需等待上传完成，打开更快。",
+      "en": "With cloud sync on, archives open without waiting for uploads, so they open faster."
     },
     {
       "type": "improved",
-      "zh": "终身云服务的账号不再显示「续费」。",
-      "en": "Accounts with lifetime cloud service no longer show Renew."
+      "zh": "标签保留输入时的大小写；交易列表按列宽显示尽可能多的标签。",
+      "en": "Tags keep the capitals you type, and the trades list shows as many tags as the column width holds."
+    },
+    {
+      "type": "improved",
+      "zh": "MT 实盘的季线、年线显示完整历史，日线及以上周期的时间轴显示日期。",
+      "en": "Live MetaTrader quarter and year charts show full history, and day-or-longer charts label the time axis with dates."
+    },
+    {
+      "type": "improved",
+      "zh": "MT 账户显示未连接的原因；EA 有新版本时提示更新。",
+      "en": "MetaTrader accounts show why the EA is not connected, and prompt you when a newer EA is available."
+    },
+    {
+      "type": "improved",
+      "zh": "数据补进来以后，正在练的存档能接着往后播，单步和时间跳转都能到达新数据；参考品种补到数据后自动恢复。",
+      "en": "When new data comes in, the archive you are practising plays on past its old end: stepping and time jumps reach the new bars, and reference symbols come back on their own once their data is in."
     },
     {
       "type": "fixed",
-      "zh": "隐藏的指标保留在图例中，点一下即可重新显示。",
-      "en": "Hidden indicators stay in the legend and come back with one click."
+      "zh": "周期列表在窄窗口和周期较多时完整显示，可滚动选择。",
+      "en": "The period list shows in full in narrow windows and scrolls when there are many periods."
     },
     {
       "type": "fixed",
-      "zh": "使用券商服务器时区的存档，在日线、周线、月线上显示完整历史，画线与 K 线对齐。",
-      "en": "Archives on the broker's server time zone show full history on daily, weekly and monthly charts, with drawings aligned to the bars."
+      "zh": "带指标的图表切换周期时显示正常。",
+      "en": "Charts with indicators switch periods smoothly."
     },
     {
       "type": "fixed",
-      "zh": "云备份中途中断后，下次备份可自动恢复进行。",
-      "en": "After an interrupted cloud backup, the next backup carries on by itself."
+      "zh": "在另一台电脑上连接 EA 时，自动接续已有的 MT 账户，交易记录保持唯一。",
+      "en": "Connecting the EA on another computer continues the existing MetaTrader account, so each trade is listed once."
     },
     {
       "type": "fixed",
-      "zh": "恢复备份后重新加入同步空间，存档不再重复；之前多出的重复存档会自动合并。",
-      "en": "Joining a sync space again after restoring a backup no longer duplicates archives, and earlier duplicates are merged automatically."
+      "zh": "窄窗口下，画线收藏栏不再盖住旁边的面板。",
+      "en": "In narrow windows the favourite drawing tools bar no longer covers the panel beside it."
+    },
+    {
+      "type": "fixed",
+      "zh": "Mentor AI 提问更稳定，不再偶尔提示消息无效；出错提示跟随界面语言。",
+      "en": "Mentor AI answers reliably and no longer sometimes reports an invalid message; its error messages follow the app language."
+    },
+    {
+      "type": "fixed",
+      "zh": "MT 补数据时与已有 K 线接续，中间不再留空档。",
+      "en": "MetaTrader data fills join the bars you already have, with no gap in between."
     }
   ]
 }
