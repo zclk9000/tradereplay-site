@@ -6179,7 +6179,7 @@ html[lang="en"] .download-support-en-only {
 
 .support-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-top: 1px solid var(--c-line-strong);
   border-bottom: 1px solid var(--c-line-strong);
 }
@@ -6262,10 +6262,6 @@ html[lang="en"] .download-support-en-only {
   color: #62b9ff;
 }
 
-.support-brand-wecom {
-  color: #45d491;
-}
-
 .support-card-social h3,
 .support-card-social p,
 .support-card-social b {
@@ -6287,11 +6283,6 @@ html[lang="en"] .download-support-en-only {
 .support-qr-qq {
   background: #242424;
   padding: 5px;
-}
-
-.support-qr-wecom {
-  background: #fff;
-  padding: 4px;
 }
 
 /* Final CTA and footer */
@@ -7392,8 +7383,8 @@ a.footer-utility:focus-visible {
   }
 }
 
-/* English visitors get email support; the QQ and WeChat cards are for
-   Chinese users. The WeChat card is the last visible card in Chinese. */
+/* English visitors get email support; the QQ card is for Chinese users.
+   The QQ card is the last visible card in Chinese. */
 .support-card-en-only {
   display: none;
 }
@@ -7406,7 +7397,7 @@ html[lang="en"] .support-card-en-only {
   display: flex;
 }
 
-html:not([lang="en"]) .support-card-cn-only:nth-child(3) {
+html:not([lang="en"]) .support-card-cn-only:nth-child(2) {
   border-right: 0;
   border-bottom: 0;
 }
@@ -7417,10 +7408,4 @@ html:not([lang="en"]) .support-card-cn-only:nth-child(3) {
 
 .support-card-en-only b {
   font-size: 13px;
-}
-
-@media (min-width: 681px) {
-  html[lang="en"] .support-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }

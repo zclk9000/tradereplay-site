@@ -35,22 +35,6 @@
     "qrImage": "assets/support/qq-group-qr.jpg",
     "iconImage": "assets/support/qq-official.png"
   },
-  "wecom": {
-    "title": {
-      "zh": "微信售后",
-      "en": "WeChat Support"
-    },
-    "description": {
-      "zh": "使用微信扫码添加。",
-      "en": "Scan with WeChat to add us."
-    },
-    "button": {
-      "zh": "扫码添加",
-      "en": "Scan to add"
-    },
-    "qrImage": "assets/support/wechat-contact-qr.png",
-    "iconImage": "assets/support/wechat-official.png"
-  },
   "email": "zclk9000@me.com",
   "overseasEmail": "support@tradereplay.dev",
   "overseasChatToken": "i4NZLVSVhMpSNJzU7yQVxs2z",

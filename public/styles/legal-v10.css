@@ -305,7 +305,7 @@ button {
 
 .support-grid-page {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   padding-bottom: 28px;
 }
@@ -529,7 +529,7 @@ button {
   }
 }
 
-/* Support page: English visitors get email support; QQ and WeChat are for
+/* Support page: English visitors get email support; the QQ group is for
    Chinese users. */
 .support-en-only {
   display: none;
@@ -541,10 +541,4 @@ html[lang="en"] .support-cn-only {
 
 html[lang="en"] .support-en-only {
   display: block;
-}
-
-@media (min-width: 821px) {
-  html[lang="en"] .support-grid-page {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

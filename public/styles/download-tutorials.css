@@ -36,7 +36,6 @@
 }
 .download-tutorials-list li + li,
 .download-help-qq,
-.download-help-wechat,
 .download-help-en-only { border-top: 1px solid var(--c-line); }
 .tutorial-video {
   display: grid;
@@ -99,9 +98,7 @@
   color: var(--c-muted);
   font-size: 12px;
 }
-.download-help-qq,
-.download-help-wechat { padding-top: 12px; }
-.download-help-wechat { margin-top: 24px; }
+.download-help-qq { padding-top: 12px; }
 .download-help-label {
   display: flex;
   align-items: center;

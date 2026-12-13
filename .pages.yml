@@ -596,36 +596,6 @@ content:
                   media: site_media
                   extensions: [png, jpg, jpeg, webp]
                   rename: safe
-          - name: wecom
-            label: 企业微信售后群
-            type: object
-            fields:
-              - name: title
-                label: 标题
-                component: localized_short
-              - name: description
-                label: 显示说明
-                component: localized_short
-              - name: button
-                label: 按钮文字
-                component: localized_short
-              - name: qrImage
-                label: 群二维码
-                type: image
-                required: true
-                description: 可直接上传新的二维码，文件名无需与旧图相同。保存后点击“发布当前官网（含教程）”即可同步更新首页、下载页和支持页。
-                options:
-                  media: site_media
-                  extensions: [png, jpg, jpeg, webp]
-                  rename: safe
-              - name: iconImage
-                label: 企业微信图标
-                type: image
-                required: true
-                options:
-                  media: site_media
-                  extensions: [png, jpg, jpeg, webp]
-                  rename: safe
           - name: email
             label: 支持邮箱
             type: string

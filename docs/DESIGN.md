@@ -585,11 +585,10 @@ States:
 
 ### Support cards
 
-- Three entries: detailed guide, QQ support group, WeCom support group.
-- Prefer a clean three-column list with one divider system.
+- Two entries: detailed guide and QQ support group (English: guide and email). WeChat support was removed on 2026-12-13.
+- Prefer a clean two-column list with one divider system.
 - Use no decorative icons unless a consistent icon library is adopted.
 - QQ group number may be shown as factual text.
-- Do not invent a WeCom QR code.
 
 ### Footer
 

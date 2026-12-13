@@ -1,4 +1,4 @@
-// Live chat for English pages (Chatwoot). Chinese pages keep QQ and WeChat, so
+// Live chat for English pages (Chatwoot). Chinese pages keep the QQ group, so
 // the chat only exists while the page is in English: the SDK loads the first
 // time the page shows English, and switching to Chinese closes the window and
 // hides the bubble. The website token is support.overseasChatToken in the site
