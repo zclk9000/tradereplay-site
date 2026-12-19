@@ -228,7 +228,7 @@ a.referral-button {
 
 .referral-tiers {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -444,10 +444,6 @@ a.referral-button {
 
   .referral-row {
     flex-direction: column;
-  }
-
-  .referral-tiers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .referral-stats {
