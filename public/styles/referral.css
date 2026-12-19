@@ -226,6 +226,75 @@ a.referral-button {
   gap: 10px;
 }
 
+.cloud-progress {
+  flex: 1 0 100%;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.cloud-progress[hidden],
+.cloud-progress:not([data-granted]) .cloud-check,
+.cloud-progress[data-granted] .cloud-track,
+.cloud-progress[data-granted] #cloud-note {
+  display: none;
+}
+
+.cloud-progress-head,
+.cloud-progress-title {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.cloud-progress-head {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.cloud-progress-title {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.cloud-progress-title svg,
+#cloud-score,
+.cloud-progress[data-granted] .cloud-progress-title,
+.cloud-progress[data-pending] #cloud-status {
+  color: var(--green);
+}
+
+#cloud-score {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+#cloud-status {
+  font-size: 14px;
+  color: var(--body);
+}
+
+.cloud-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 8px;
+}
+
+.cloud-track span {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--line-strong);
+}
+
+.cloud-track span[data-filled] {
+  background: var(--green);
+}
+
+#cloud-note {
+  font-size: 13px;
+}
+
 .referral-tiers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

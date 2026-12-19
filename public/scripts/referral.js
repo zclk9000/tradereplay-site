@@ -31,6 +31,9 @@
   const account = window.TradeReplayAccount || null
   let legacy = readLegacySession()
   let summary = null
+  let cloudProgress = null
+  let dashboardVersion = 0
+  let dashboardOwner = null
   const qrUrls = {}
 
   /** The earlier sign-in of this page (a 30-day website token), while valid. */
@@ -185,7 +188,10 @@
 
   /** Signed out: the page's public part (introduction and rules) only. */
   function showSignedOut(message) {
+    dashboardVersion++
+    dashboardOwner = null
     summary = null
+    resetCloudProgress()
     for (const method of Object.keys(qrUrls)) {
       URL.revokeObjectURL(qrUrls[method])
       delete qrUrls[method]
@@ -235,7 +241,7 @@
   account?.subscribe(() => {
     announce()
     if (account.user()) {
-      if ($('dashboard').hidden) void loadDashboard()
+      if ($('dashboard').hidden || dashboardOwner !== account.user().accountId) void loadDashboard()
     } else if (!legacy && !$('dashboard').hidden) {
       showSignedOut()
     }
@@ -250,20 +256,89 @@
   // ── Dashboard ────────────────────────────────────────────────────────
 
   async function loadDashboard() {
+    const version = ++dashboardVersion
+    const owner = account?.user()?.accountId ?? legacy?.email
+    if (dashboardOwner !== owner) {
+      summary = null
+      $('referral-content').hidden = true
+    }
+    dashboardOwner = owner
+    resetCloudProgress()
     $('signin-message').hidden = true
     $('dashboard').hidden = false
     $('account-email').textContent = signedInEmail()
     setMessage('dashboard-message', L('正在加载…', 'Loading…'))
     try {
       const data = await call('/v2/referral/summary', {})
+      if (version !== dashboardVersion) return
       summary = data.referral
       setMessage('dashboard-message', '')
       render()
+      if (summary?.code) void loadCloudProgress(version)
       await Promise.all(['alipay', 'wechat'].map(loadQr))
     } catch (error) {
       if (error.status === 401) return
       setMessage('dashboard-message', errorText(error.code), 'error')
     }
+  }
+
+  // Progress is optional. A missing route, stale response or failed request
+  // must never sign the user out, block a withdrawal or imply zero progress.
+  function resetCloudProgress() {
+    cloudProgress = null
+    $('cloud-progress').hidden = true
+    for (const id of ['cloud-label', 'cloud-score', 'cloud-status', 'cloud-note']) $(id).textContent = ''
+    $('cloud-track').removeAttribute('aria-valuenow')
+    for (const step of $('cloud-track').children) step.removeAttribute('data-filled')
+  }
+
+  async function loadCloudProgress(version) {
+    try {
+      const token = account?.user() ? await account.accessToken() : legacy?.token
+      if (!token || version !== dashboardVersion) return
+      const response = await send('/v2/referral/cloud-progress', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+        body: '{}'
+      })
+      if (!response.ok) return
+      const { ok, progress } = await response.json()
+      if (version !== dashboardVersion || !signedIn() || ok !== true || !progress) return
+      if (progress.target !== $('cloud-track').children.length ||
+          !Number.isSafeInteger(progress.matured) || progress.matured < 0 ||
+          !Number.isSafeInteger(progress.holding) || progress.holding < 0 ||
+          typeof progress.granted !== 'boolean') return
+      cloudProgress = progress
+      renderCloudProgress()
+    } catch {
+      if (version === dashboardVersion) resetCloudProgress()
+    }
+  }
+
+  function renderCloudProgress() {
+    if (!cloudProgress) return
+    const { matured, holding, target, granted } = cloudProgress
+    const card = $('cloud-progress')
+    const track = $('cloud-track')
+    const remaining = Math.max(0, target - matured)
+    card.toggleAttribute('data-granted', granted)
+    card.toggleAttribute('data-pending', !granted && !remaining)
+    $('cloud-label').textContent = granted
+      ? L('已获得终身云服务', 'Lifetime cloud service active')
+      : L('终身云服务', 'Lifetime cloud service')
+    if (!granted) {
+      const completed = Math.min(matured, target)
+      $('cloud-score').textContent = `${completed}/${target}`
+      $('cloud-status').textContent = remaining
+        ? L(`退款期内 ${holding} 人 · 还差 ${remaining} 人`, `${holding} in refund window · ${remaining} more needed`)
+        : L('已达标，待发放', 'Qualified · Grant pending')
+      track.setAttribute('aria-valuenow', completed)
+      Array.from(track.children).forEach((step, index) => step.toggleAttribute('data-filled', index < completed))
+      $('cloud-note').textContent = remaining
+        ? L('终身买家兑换满 15 天后计入，每个账号只算一次。', 'Each lifetime buyer counts once, 15 days after redemption.')
+        : L('系统会自动发放，无需再推荐。', 'Your gift will be applied automatically. No more referrals are needed.')
+    }
+    card.hidden = false
   }
 
   function render() {
@@ -273,6 +348,7 @@
     $('referral-content').hidden = !hasCode
     if (!hasCode) return
 
+    renderCloudProgress()
     const disabled = summary.codeStatus === 'disabled'
     $('referral-code').textContent = summary.code
     if (disabled) $('referral-code').dataset.disabled = ''

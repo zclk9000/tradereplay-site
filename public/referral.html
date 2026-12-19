@@ -12,14 +12,14 @@
   <script src="scripts/account-link.js?v=20261209-lang1" defer></script>
   <script src="scripts/site-analytics.js?v=20260730-1" defer></script>
   <link rel="stylesheet" href="styles/legal-v10.css?v=20261208-support1">
-  <link rel="stylesheet" href="styles/referral.css?v=20261219-rewards1">
+  <link rel="stylesheet" href="styles/referral.css?v=20261219-cloud1">
   <link rel="stylesheet" href="styles/theme.css?v=20261205-menu1">
   <script src="scripts/legal-v10.js?v=20260729-1" defer></script>
   <script src="scripts/site-content.generated.js" defer></script>
   <script src="scripts/support-chat.js?v=20261208-chat1" defer></script>
   <!-- The web version's sign-in, shared with this site (window.TradeReplayAccount). -->
   <script src="/app/account.js" defer></script>
-  <script src="scripts/referral.js?v=20261209-lang1" defer></script>
+  <script src="scripts/referral.js?v=20261219-cloud1" defer></script>
   <link rel="stylesheet" href="styles/promo-banner.css?v=20261206-1">
   <script src="scripts/promo-banner.js?v=20261206-1"></script>
 </head>
@@ -86,6 +86,23 @@
             <div class="referral-code-actions">
               <button class="referral-button" type="button" id="copy-code" data-zh="复制推荐码" data-en="Copy code">复制推荐码</button>
               <button class="referral-button referral-button-ghost" type="button" id="copy-pitch" data-zh="复制推荐语" data-en="Copy invitation">复制推荐语</button>
+            </div>
+            <div class="cloud-progress" id="cloud-progress" aria-live="polite" hidden>
+              <div class="cloud-progress-head">
+                <div class="cloud-progress-title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6.5 19H18a4.5 4.5 0 0 0 .6-9A7 7 0 0 0 5 9a5.1 5.1 0 0 0 1.5 10Z"/>
+                    <path class="cloud-check" d="m9 12 2 2 4-4"/>
+                  </svg>
+                  <span id="cloud-label"></span>
+                  <span id="cloud-score"></span>
+                </div>
+                <span id="cloud-status"></span>
+              </div>
+              <div class="cloud-track" id="cloud-track" role="progressbar" aria-labelledby="cloud-label" aria-valuemin="0" aria-valuemax="5">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p class="referral-muted" id="cloud-note"></p>
             </div>
           </section>
 
