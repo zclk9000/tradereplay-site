@@ -242,14 +242,80 @@ data-description-en="What's new in each release of TradeReplay — Mac &amp; Win
 
   <main class="releases" id="releases">
 
-    <!-- v1.60.30 Mac and Windows -->
+    <!-- v1.70.0 Mac and Windows -->
     <article class="release" data-managed-latest-release>
       <div class="release-head">
-        <span class="version" data-content-text="release.displayVersion">v1.60.30</span>
-        <span class="date" data-content-text="release.date">2026-12-13</span>
+        <span class="version" data-content-text="release.displayVersion">v1.70.0</span>
+        <span class="date" data-content-text="release.date">2026-12-20</span>
         <span class="latest"><span class="lang-zh">最新 · Mac / Windows</span><span class="lang-en">Latest · Mac / Windows</span></span>
       </div>
       <ul class="lang-zh" data-content-release-list="changelog-zh">
+        <li><span class="tag tag-new">新增</span><span>连接外部 AI 助手。付费会员可在「设置 → Mentor AI → MCP 助手连接」中分别开启 Codex、WorkBuddy、Claude Code、Claude Desktop 和 DeepSeek Harness，也可通过本机 API 接入。首次使用时，部分助手需要确认信任或重新加载服务。</span></li>
+        <li><span class="tag tag-new">新增</span><span>AI 读盘。在手动训练中暂停回放，选中主图并同意分享价格，助手就能读取当前视窗内已下载、已揭晓的全部 K 线及开盘价、最高价、最低价和收盘价。未收盘的 K 线只提供当前已显示的价格。数据不完整时，软件会提示你手动下载。</span></li>
+        <li><span class="tag tag-new">新增</span><span>用自然语言操作复盘。让助手查找存档、控制播放、切换周期、绘制和编辑图形、管理指标，或结合交易记录、持仓、统计和笔记回顾交易。</span></li>
+        <li><span class="tag tag-new">新增</span><span>用 AI 编写指标和交易系统。支持校验、保存并加载兼容的通达信和 Pine 自定义指标。可将交易思路拆成步骤，用公式和条件定义入场、出场及风险控制规则。</span></li>
+        <li><span class="tag tag-new">新增</span><span>策略回测与自动优化。让助手比较多组参数，再用未参与选参的数据检验策略表现。受保护行情的详细研究结果仅在桌面端展示。</span></li>
+        <li><span class="tag tag-new">新增</span><span>用 AI 整理和导入账单。支持 CSV、XLSX、MT4 HTML 和 MT5 XLSX 等格式。可预览已平仓交易、核对费用和重复记录，确认后导入匹配的已有 MT4/MT5 交易日志账户。</span></li>
+        <li><span class="tag tag-new">新增</span><span>AI 辅助模拟交易。支持本地模拟训练，也可在已连接并选中的 MT4/MT5 模拟账户图表上下单和查询结果。仅限模拟账户。</span></li>
+        <li><span class="tag tag-new">新增</span><span>价格轴快捷操作。点击 A 开关「自动适应价格范围」，点击 L 切换对数坐标。右键菜单新增「锁定价格对 K 线比例」，缩放时保持图形比例。</span></li>
+        <li><span class="tag tag-new">新增</span><span>交易回顾。「交易与历史」支持按标签筛选，统计与复盘概览同步更新。历史交易预览图新增开仓至平仓的连线。</span></li>
+        <li><span class="tag tag-new">新增</span><span>通达信指标独立刻度。公式支持 OWNAXIS，同一副图中数值量级不同的曲线可以分别缩放。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>后台自动暂停。主窗口最小化后，独立图表仍可播放。所有窗口都最小化时自动暂停，恢复窗口后保持暂停。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>图表性能。减少回放大量画线时的重复计算，降低图表静止和窗口最小化时的资源占用。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>订单历史。单币种时，净盈亏、手续费、隔夜费、MAE 和 MFE 的币种统一显示在表头。混合币种时逐行标注。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>回测参数记忆。记住上次选择的数据、周期、日期和资金，按策略和品种保留参数、手数、点差及手续费。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>国内期货下单。统一为市价、限价、突破三种方式，保留买多、卖空、平多、平空及平今平昨优先设置。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>存档与指标显示。存档卡片和「继续训练」按钮显示加载进度。通达信自定义指标图例显示名称和数值，自动隐藏当前 K 线上无值的项目。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>账号连接。登录、软件内兑换和行情下载授权支持更多备用地址，自动切换并记住可用地址。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复手动调整价格轴后切换周期仍会改变价格范围的问题。关闭自动适应后，各图表分别保留手动范围。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复主窗口切至历史或统计页面后，独立图表切换周期时 K 线未同步更新的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复当前周期不在常用周期栏时缺少选中提示，以及周期栏重新展开后滚动箭头消失的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复连续打开多个存档时，较早的加载结果可能覆盖最后一次选择的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复历史交易预览的开平仓标记颜色未跟随主图设置的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复多笔持仓重叠时，未平仓交易被提前计入亏损后再入场、加仓等统计的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复跨午夜交易的星期归属偏差。外汇和贵金属按纽约收盘划分，国内期货夜盘按北京时间开盘当晚归类，加密货币保留周末统计。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复手动输入止损或止盈点数后，价格取整可能导致立即触发的问题。无效项保留原价，其他有效修改正常生效。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复登录凭证自动续期时，会员下载行情可能中断并误报授权失败的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复取消下载或保存数据后，数据库可能持续被占用、影响后续下载及切换资料库的问题。</span></li>
+      </ul>
+      <ul class="lang-en" data-content-release-list="changelog-en">
+        <li><span class="tag tag-new">New</span><span>Connect external AI assistants. Paid members can enable Codex, WorkBuddy, Claude Code, Claude Desktop and DeepSeek Harness individually in Settings → Mentor AI → MCP Assistant Connections, or connect via the local API. Some clients ask you to trust or reload the service on first use.</span></li>
+        <li><span class="tag tag-new">New</span><span>Read charts with AI. Pause a manual training session, select the main chart and approve price sharing. Your assistant can read the open, high, low and close of every downloaded, revealed bar in view. For a bar still forming, it sees only the prices displayed so far. If data is missing, TradeReplay prompts you to download it manually.</span></li>
+        <li><span class="tag tag-new">New</span><span>Control replay in plain language. Ask your assistant to find saved sessions, control playback, switch timeframes, draw and edit shapes, manage indicators or review trades using your history, positions, statistics and notes.</span></li>
+        <li><span class="tag tag-new">New</span><span>Build indicators and trading systems with AI. Validate, save and load compatible Tongdaxin and Pine indicators. Turn a trading idea into steps and define entry, exit and risk rules with formulas and conditions.</span></li>
+        <li><span class="tag tag-new">New</span><span>Backtest and optimize strategies. Ask your assistant to compare parameter sets and test the strategy on data held out of the selection process. Detailed research results for protected market data appear only in the desktop app.</span></li>
+        <li><span class="tag tag-new">New</span><span>Organize and import statements with AI. Supported formats include CSV, XLSX, MT4 HTML and MT5 XLSX. Preview closed trades, check fees and duplicates, then confirm the import into an existing matching MT4 or MT5 trading journal account.</span></li>
+        <li><span class="tag tag-new">New</span><span>Practice trading with AI. Use local simulated trading or place orders and check their status on the selected chart of a connected MT4 or MT5 demo account. Only simulated accounts are supported.</span></li>
+        <li><span class="tag tag-new">New</span><span>Price scale controls. Click A to toggle auto scale and L to switch to a logarithmic scale. Choose “Lock price to bar ratio” from the context menu to preserve proportions as you zoom.</span></li>
+        <li><span class="tag tag-new">New</span><span>Trade review. Filter Trades &amp; history by tag to update the statistics and replay overview together. Trade previews now connect entry and exit points with a line.</span></li>
+        <li><span class="tag tag-new">New</span><span>Independent scales for Tongdaxin indicators. Use OWNAXIS to scale lines of different magnitudes separately in the same indicator pane.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Automatic pause in the background. Detached charts can keep playing when you minimize the main window. Playback pauses when all windows are minimized and stays paused when you restore them.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Chart performance. Replay does less redundant work on charts with many drawings. Idle charts and minimized windows use fewer resources.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Order history. For a single currency, the headers show the currency for net P&amp;L, commission, swap, MAE and MFE. Mixed-currency lists label each row.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Saved backtest settings. TradeReplay remembers the dataset, timeframe, dates and starting balance, and keeps the relevant parameters, lot sizes, spreads and fees by strategy and instrument.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Chinese futures orders. Choose market, limit or stop orders. You can still open and close long and short positions and choose whether to close today’s or earlier positions first.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Session and indicator displays. Session cards and the Continue Training button show loading progress. Custom Tongdaxin indicator legends show names and values and hide outputs with no value on the current bar.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Account connectivity. Sign-in, in-app code redemption and market data download authorization can use more fallback addresses. TradeReplay switches automatically and remembers a working address.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed timeframe changes shifting the price range after manual adjustments. With auto scale off, each chart retains its own manual range.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed detached charts failing to refresh bars after a timeframe change while the main window showed History or Statistics.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Restored the selection indicator for timeframes outside the favorites bar and the scroll arrows after the bar expands again.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed a race when opening several saved sessions in succession. An earlier session could replace the last one selected.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed entry and exit markers in trade previews ignoring the main chart’s color settings.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed overlapping positions counting as losses before they closed in statistics for re-entry or adding to a position after a loss.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Corrected weekday grouping for trades crossing midnight. Forex and precious metals follow the New York close, Chinese futures night sessions count toward the evening they open in Beijing, and crypto statistics include weekends.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed rounding that could immediately trigger a stop loss or take profit entered in points. Invalid changes leave the original price in place, while valid changes still apply.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed automatic sign-in renewal interrupting a member’s market data download and incorrectly reporting an authorization failure.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed the database staying locked after canceling a download or saving data, which could block later downloads or switching libraries.</span></li>
+      </ul>
+    </article>
+
+    <!-- v1.60.30 Mac and Windows -->
+    <article class="release">
+      <div class="release-head">
+        <span class="version">v1.60.30</span>
+        <span class="date">2026-12-13</span>
+      </div>
+      <ul class="lang-zh">
         <li><span class="tag tag-new">新增</span><span>新增 30 个 USDT 永续合约（BTC、ETH、SOL 等），按交易所的价格精度、下单步长和手续费成交，会员可用。</span></li>
         <li><span class="tag tag-new">新增</span><span>个人设置跟随账号同步：主题、图表外观、快捷键、交易线样式、收藏和画线模板等，在多台电脑和网页版之间保持一致；窗口布局等本机设置留在各自电脑上。</span></li>
         <li><span class="tag tag-new">新增</span><span>已登录的电脑版点「网页版」，打开即是登录状态。</span></li>
@@ -274,7 +340,7 @@ data-description-en="What's new in each release of TradeReplay — Mac &amp; Win
         <li><span class="tag tag-fix">修复</span><span>Mentor AI 提问更稳定，不再偶尔提示消息无效；出错提示跟随界面语言。</span></li>
         <li><span class="tag tag-fix">修复</span><span>MT 补数据时与已有 K 线接续，中间不再留空档。</span></li>
       </ul>
-      <ul class="lang-en" data-content-release-list="changelog-en">
+      <ul class="lang-en">
         <li><span class="tag tag-new">New</span><span>30 USDT perpetuals (BTC, ETH, SOL and more), filled on the exchange's price ticks, order steps and fees, for members.</span></li>
         <li><span class="tag tag-new">New</span><span>Personal settings follow your account: theme, chart look, shortcuts, trade-line styles, favourites, drawing templates and more stay the same on every computer and on the web. Window layout and other per-computer settings stay on each computer.</span></li>
         <li><span class="tag tag-new">New</span><span>Web version from a signed-in desktop app opens already signed in.</span></li>
