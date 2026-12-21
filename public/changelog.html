@@ -242,14 +242,38 @@ data-description-en="What's new in each release of TradeReplay — Mac &amp; Win
 
   <main class="releases" id="releases">
 
-    <!-- v1.70.0 Mac and Windows -->
+    <!-- v1.70.10 Mac and Windows -->
     <article class="release" data-managed-latest-release>
       <div class="release-head">
-        <span class="version" data-content-text="release.displayVersion">v1.70.0</span>
-        <span class="date" data-content-text="release.date">2026-12-20</span>
+        <span class="version" data-content-text="release.displayVersion">v1.70.10</span>
+        <span class="date" data-content-text="release.date">2026-12-21</span>
         <span class="latest"><span class="lang-zh">最新 · Mac / Windows</span><span class="lang-en">Latest · Mac / Windows</span></span>
       </div>
       <ul class="lang-zh" data-content-release-list="changelog-zh">
+        <li><span class="tag tag-new">新增</span><span>固定便签。在图表的「文字与注释」中选择「固定便签」，点击放置提醒。拖动图表、缩放或切换周期时，便签保持在图中原来的相对位置。双击可编辑，也支持拖动、撤销和重做。</span></li>
+        <li><span class="tag tag-new">新增</span><span>用 AI 助手整理复盘笔记。重新授权后，助手可在你确认后读取和保存训练日志、实盘日志、自由笔记及导入交易的备注。每批最多 10 项，默认追加，也可替换或撤销。如果正文已被手动修改，助手会停止覆盖并提示重新读取。</span></li>
+        <li><span class="tag tag-improve">优化</span><span>跳转和交易定位。跳到指定时间或查看某笔交易时，各张图分别按目标行情调整一次价格范围，保留各自的自动缩放、对数坐标和比例锁设置。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复手动调整价格轴后，跳到价格相差较大的时段可能看不到 K 线的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复先横向再纵向拖动图表时，松开鼠标后价格轴可能弹回原位置的问题。</span></li>
+        <li><span class="tag tag-fix">修复</span><span>修复 MT 工作区关闭画线联动后，画线仍可能出现在其他图表上的问题。切换品种再返回时，各图保留自己的画线。</span></li>
+      </ul>
+      <ul class="lang-en" data-content-release-list="changelog-en">
+        <li><span class="tag tag-new">New</span><span>Fixed notes. Choose Fixed note under Text and notes on the chart, then click to place a reminder. It stays in the same relative position as you pan, zoom or switch timeframes. Double-click to edit it or drag it to move it. You can also undo and redo changes.</span></li>
+        <li><span class="tag tag-new">New</span><span>Organize your trading notes with AI. After you renew access, your assistant can read and save entries in your training journal, live journal and free notes, as well as comments on imported trades, with your confirmation. Each batch can include up to 10 items. Changes are appended by default. You can also replace text or undo changes. If you edit the text manually, the assistant stops and asks to read it again before overwriting it.</span></li>
+        <li><span class="tag tag-improve">Improved</span><span>Chart navigation. When you jump to a specific time or locate a trade, each chart adjusts its price range once to fit the target data. Each chart retains its own auto scale, logarithmic scale and ratio lock settings.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed an issue that could hide candles when you manually adjusted the price scale and then jumped to a period with very different prices.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed the price scale sometimes snapping back when you released the mouse after dragging the chart horizontally and then vertically.</span></li>
+        <li><span class="tag tag-fix">Fixed</span><span>Fixed drawings sometimes appearing on other charts in the MT workspace when drawing sync was off. Each chart now keeps its own drawings when you switch symbols and return.</span></li>
+      </ul>
+    </article>
+
+    <!-- v1.70.0 Mac and Windows -->
+    <article class="release">
+      <div class="release-head">
+        <span class="version">v1.70.0</span>
+        <span class="date">2026-12-20</span>
+      </div>
+      <ul class="lang-zh">
         <li><span class="tag tag-new">新增</span><span>连接外部 AI 助手。付费会员可在「设置 → Mentor AI → MCP 助手连接」中分别开启 Codex、WorkBuddy、Claude Code、Claude Desktop 和 DeepSeek Harness，也可通过本机 API 接入。首次使用时，部分助手需要确认信任或重新加载服务。</span></li>
         <li><span class="tag tag-new">新增</span><span>AI 读盘。在手动训练中暂停回放，选中主图并同意分享价格，助手就能读取当前视窗内已下载、已揭晓的全部 K 线及开盘价、最高价、最低价和收盘价。未收盘的 K 线只提供当前已显示的价格。数据不完整时，软件会提示你手动下载。</span></li>
         <li><span class="tag tag-new">新增</span><span>用自然语言操作复盘。让助手查找存档、控制播放、切换周期、绘制和编辑图形、管理指标，或结合交易记录、持仓、统计和笔记回顾交易。</span></li>
@@ -278,7 +302,7 @@ data-description-en="What's new in each release of TradeReplay — Mac &amp; Win
         <li><span class="tag tag-fix">修复</span><span>修复登录凭证自动续期时，会员下载行情可能中断并误报授权失败的问题。</span></li>
         <li><span class="tag tag-fix">修复</span><span>修复取消下载或保存数据后，数据库可能持续被占用、影响后续下载及切换资料库的问题。</span></li>
       </ul>
-      <ul class="lang-en" data-content-release-list="changelog-en">
+      <ul class="lang-en">
         <li><span class="tag tag-new">New</span><span>Connect external AI assistants. Paid members can enable Codex, WorkBuddy, Claude Code, Claude Desktop and DeepSeek Harness individually in Settings → Mentor AI → MCP Assistant Connections, or connect via the local API. Some clients ask you to trust or reload the service on first use.</span></li>
         <li><span class="tag tag-new">New</span><span>Read charts with AI. Pause a manual training session, select the main chart and approve price sharing. Your assistant can read the open, high, low and close of every downloaded, revealed bar in view. For a bar still forming, it sees only the prices displayed so far. If data is missing, TradeReplay prompts you to download it manually.</span></li>
         <li><span class="tag tag-new">New</span><span>Control replay in plain language. Ask your assistant to find saved sessions, control playback, switch timeframes, draw and edit shapes, manage indicators or review trades using your history, positions, statistics and notes.</span></li>

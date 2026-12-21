@@ -1,15 +1,15 @@
 {
-  "version": "1.70.0",
-  "displayVersion": "v1.70.0",
-  "date": "2026-12-20",
+  "version": "1.70.10",
+  "displayVersion": "v1.70.10",
+  "date": "2026-12-21",
   "downloadIntro": {
-    "zh": "Mac 与 Windows 版均已更新至 v1.70.0，Mac 版提供 Apple 芯片与 Intel 芯片两个安装包。请选择与你的电脑匹配的安装包。",
-    "en": "Mac and Windows are now v1.70.0, and Mac comes in Apple silicon and Intel builds. Choose the installer that matches your computer."
+    "zh": "Mac 与 Windows 版均已更新至 v1.70.10，Mac 版提供 Apple 芯片与 Intel 芯片两个安装包。请选择与你的电脑匹配的安装包。",
+    "en": "Mac and Windows are now v1.70.10, and Mac comes in Apple silicon and Intel builds. Choose the installer that matches your computer."
   },
   "windows": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.0-Setup.exe",
-    "fileName": "TradeReplay-1.70.0-Setup.exe",
-    "installerLabel": ".exe · v1.70.0",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.10-Setup.exe",
+    "fileName": "TradeReplay-1.70.10-Setup.exe",
+    "installerLabel": ".exe · v1.70.10",
     "summary": {
       "zh": "适用于常见的 Intel 与 AMD 电脑，提供标准安装程序。",
       "en": "For common Intel and AMD PCs, delivered as a standard installer."
@@ -20,9 +20,9 @@
     }
   },
   "mac": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.0-arm64.dmg",
-    "fileName": "TradeReplay-1.70.0-arm64.dmg",
-    "installerLabel": ".dmg · v1.70.0",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.10-arm64.dmg",
+    "fileName": "TradeReplay-1.70.10-arm64.dmg",
+    "installerLabel": ".dmg · v1.70.10",
     "summary": {
       "zh": "适用于 Apple 芯片与 Intel 芯片的 Mac，以 DMG 磁盘映像安装。",
       "en": "For Apple silicon and Intel Macs, delivered as a DMG disk image."
@@ -32,8 +32,8 @@
       "en": "Download for Apple silicon"
     },
     "intel": {
-      "url": "https://dl.tradereplay.dev/TradeReplay-1.70.0-x64.dmg",
-      "fileName": "TradeReplay-1.70.0-x64.dmg",
+      "url": "https://dl.tradereplay.dev/TradeReplay-1.70.10-x64.dmg",
+      "fileName": "TradeReplay-1.70.10-x64.dmg",
       "button": {
         "zh": "下载 Intel 芯片版",
         "en": "Download for Intel"
@@ -43,138 +43,33 @@
   "highlights": [
     {
       "type": "new",
-      "zh": "连接外部 AI 助手。付费会员可在「设置 → Mentor AI → MCP 助手连接」中分别开启 Codex、WorkBuddy、Claude Code、Claude Desktop 和 DeepSeek Harness，也可通过本机 API 接入。首次使用时，部分助手需要确认信任或重新加载服务。",
-      "en": "Connect external AI assistants. Paid members can enable Codex, WorkBuddy, Claude Code, Claude Desktop and DeepSeek Harness individually in Settings → Mentor AI → MCP Assistant Connections, or connect via the local API. Some clients ask you to trust or reload the service on first use."
+      "zh": "固定便签。在图表的「文字与注释」中选择「固定便签」，点击放置提醒。拖动图表、缩放或切换周期时，便签保持在图中原来的相对位置。双击可编辑，也支持拖动、撤销和重做。",
+      "en": "Fixed notes. Choose Fixed note under Text and notes on the chart, then click to place a reminder. It stays in the same relative position as you pan, zoom or switch timeframes. Double-click to edit it or drag it to move it. You can also undo and redo changes."
     },
     {
       "type": "new",
-      "zh": "AI 读盘。在手动训练中暂停回放，选中主图并同意分享价格，助手就能读取当前视窗内已下载、已揭晓的全部 K 线及开盘价、最高价、最低价和收盘价。未收盘的 K 线只提供当前已显示的价格。数据不完整时，软件会提示你手动下载。",
-      "en": "Read charts with AI. Pause a manual training session, select the main chart and approve price sharing. Your assistant can read the open, high, low and close of every downloaded, revealed bar in view. For a bar still forming, it sees only the prices displayed so far. If data is missing, TradeReplay prompts you to download it manually."
-    },
-    {
-      "type": "new",
-      "zh": "用自然语言操作复盘。让助手查找存档、控制播放、切换周期、绘制和编辑图形、管理指标，或结合交易记录、持仓、统计和笔记回顾交易。",
-      "en": "Control replay in plain language. Ask your assistant to find saved sessions, control playback, switch timeframes, draw and edit shapes, manage indicators or review trades using your history, positions, statistics and notes."
-    },
-    {
-      "type": "new",
-      "zh": "用 AI 编写指标和交易系统。支持校验、保存并加载兼容的通达信和 Pine 自定义指标。可将交易思路拆成步骤，用公式和条件定义入场、出场及风险控制规则。",
-      "en": "Build indicators and trading systems with AI. Validate, save and load compatible Tongdaxin and Pine indicators. Turn a trading idea into steps and define entry, exit and risk rules with formulas and conditions."
-    },
-    {
-      "type": "new",
-      "zh": "策略回测与自动优化。让助手比较多组参数，再用未参与选参的数据检验策略表现。受保护行情的详细研究结果仅在桌面端展示。",
-      "en": "Backtest and optimize strategies. Ask your assistant to compare parameter sets and test the strategy on data held out of the selection process. Detailed research results for protected market data appear only in the desktop app."
-    },
-    {
-      "type": "new",
-      "zh": "用 AI 整理和导入账单。支持 CSV、XLSX、MT4 HTML 和 MT5 XLSX 等格式。可预览已平仓交易、核对费用和重复记录，确认后导入匹配的已有 MT4/MT5 交易日志账户。",
-      "en": "Organize and import statements with AI. Supported formats include CSV, XLSX, MT4 HTML and MT5 XLSX. Preview closed trades, check fees and duplicates, then confirm the import into an existing matching MT4 or MT5 trading journal account."
-    },
-    {
-      "type": "new",
-      "zh": "AI 辅助模拟交易。支持本地模拟训练，也可在已连接并选中的 MT4/MT5 模拟账户图表上下单和查询结果。仅限模拟账户。",
-      "en": "Practice trading with AI. Use local simulated trading or place orders and check their status on the selected chart of a connected MT4 or MT5 demo account. Only simulated accounts are supported."
-    },
-    {
-      "type": "new",
-      "zh": "价格轴快捷操作。点击 A 开关「自动适应价格范围」，点击 L 切换对数坐标。右键菜单新增「锁定价格对 K 线比例」，缩放时保持图形比例。",
-      "en": "Price scale controls. Click A to toggle auto scale and L to switch to a logarithmic scale. Choose “Lock price to bar ratio” from the context menu to preserve proportions as you zoom."
-    },
-    {
-      "type": "new",
-      "zh": "交易回顾。「交易与历史」支持按标签筛选，统计与复盘概览同步更新。历史交易预览图新增开仓至平仓的连线。",
-      "en": "Trade review. Filter Trades & history by tag to update the statistics and replay overview together. Trade previews now connect entry and exit points with a line."
-    },
-    {
-      "type": "new",
-      "zh": "通达信指标独立刻度。公式支持 OWNAXIS，同一副图中数值量级不同的曲线可以分别缩放。",
-      "en": "Independent scales for Tongdaxin indicators. Use OWNAXIS to scale lines of different magnitudes separately in the same indicator pane."
+      "zh": "用 AI 助手整理复盘笔记。重新授权后，助手可在你确认后读取和保存训练日志、实盘日志、自由笔记及导入交易的备注。每批最多 10 项，默认追加，也可替换或撤销。如果正文已被手动修改，助手会停止覆盖并提示重新读取。",
+      "en": "Organize your trading notes with AI. After you renew access, your assistant can read and save entries in your training journal, live journal and free notes, as well as comments on imported trades, with your confirmation. Each batch can include up to 10 items. Changes are appended by default. You can also replace text or undo changes. If you edit the text manually, the assistant stops and asks to read it again before overwriting it."
     },
     {
       "type": "improved",
-      "zh": "后台自动暂停。主窗口最小化后，独立图表仍可播放。所有窗口都最小化时自动暂停，恢复窗口后保持暂停。",
-      "en": "Automatic pause in the background. Detached charts can keep playing when you minimize the main window. Playback pauses when all windows are minimized and stays paused when you restore them."
-    },
-    {
-      "type": "improved",
-      "zh": "图表性能。减少回放大量画线时的重复计算，降低图表静止和窗口最小化时的资源占用。",
-      "en": "Chart performance. Replay does less redundant work on charts with many drawings. Idle charts and minimized windows use fewer resources."
-    },
-    {
-      "type": "improved",
-      "zh": "订单历史。单币种时，净盈亏、手续费、隔夜费、MAE 和 MFE 的币种统一显示在表头。混合币种时逐行标注。",
-      "en": "Order history. For a single currency, the headers show the currency for net P&L, commission, swap, MAE and MFE. Mixed-currency lists label each row."
-    },
-    {
-      "type": "improved",
-      "zh": "回测参数记忆。记住上次选择的数据、周期、日期和资金，按策略和品种保留参数、手数、点差及手续费。",
-      "en": "Saved backtest settings. TradeReplay remembers the dataset, timeframe, dates and starting balance, and keeps the relevant parameters, lot sizes, spreads and fees by strategy and instrument."
-    },
-    {
-      "type": "improved",
-      "zh": "国内期货下单。统一为市价、限价、突破三种方式，保留买多、卖空、平多、平空及平今平昨优先设置。",
-      "en": "Chinese futures orders. Choose market, limit or stop orders. You can still open and close long and short positions and choose whether to close today’s or earlier positions first."
-    },
-    {
-      "type": "improved",
-      "zh": "存档与指标显示。存档卡片和「继续训练」按钮显示加载进度。通达信自定义指标图例显示名称和数值，自动隐藏当前 K 线上无值的项目。",
-      "en": "Session and indicator displays. Session cards and the Continue Training button show loading progress. Custom Tongdaxin indicator legends show names and values and hide outputs with no value on the current bar."
-    },
-    {
-      "type": "improved",
-      "zh": "账号连接。登录、软件内兑换和行情下载授权支持更多备用地址，自动切换并记住可用地址。",
-      "en": "Account connectivity. Sign-in, in-app code redemption and market data download authorization can use more fallback addresses. TradeReplay switches automatically and remembers a working address."
+      "zh": "跳转和交易定位。跳到指定时间或查看某笔交易时，各张图分别按目标行情调整一次价格范围，保留各自的自动缩放、对数坐标和比例锁设置。",
+      "en": "Chart navigation. When you jump to a specific time or locate a trade, each chart adjusts its price range once to fit the target data. Each chart retains its own auto scale, logarithmic scale and ratio lock settings."
     },
     {
       "type": "fixed",
-      "zh": "修复手动调整价格轴后切换周期仍会改变价格范围的问题。关闭自动适应后，各图表分别保留手动范围。",
-      "en": "Fixed timeframe changes shifting the price range after manual adjustments. With auto scale off, each chart retains its own manual range."
+      "zh": "修复手动调整价格轴后，跳到价格相差较大的时段可能看不到 K 线的问题。",
+      "en": "Fixed an issue that could hide candles when you manually adjusted the price scale and then jumped to a period with very different prices."
     },
     {
       "type": "fixed",
-      "zh": "修复主窗口切至历史或统计页面后，独立图表切换周期时 K 线未同步更新的问题。",
-      "en": "Fixed detached charts failing to refresh bars after a timeframe change while the main window showed History or Statistics."
+      "zh": "修复先横向再纵向拖动图表时，松开鼠标后价格轴可能弹回原位置的问题。",
+      "en": "Fixed the price scale sometimes snapping back when you released the mouse after dragging the chart horizontally and then vertically."
     },
     {
       "type": "fixed",
-      "zh": "修复当前周期不在常用周期栏时缺少选中提示，以及周期栏重新展开后滚动箭头消失的问题。",
-      "en": "Restored the selection indicator for timeframes outside the favorites bar and the scroll arrows after the bar expands again."
-    },
-    {
-      "type": "fixed",
-      "zh": "修复连续打开多个存档时，较早的加载结果可能覆盖最后一次选择的问题。",
-      "en": "Fixed a race when opening several saved sessions in succession. An earlier session could replace the last one selected."
-    },
-    {
-      "type": "fixed",
-      "zh": "修复历史交易预览的开平仓标记颜色未跟随主图设置的问题。",
-      "en": "Fixed entry and exit markers in trade previews ignoring the main chart’s color settings."
-    },
-    {
-      "type": "fixed",
-      "zh": "修复多笔持仓重叠时，未平仓交易被提前计入亏损后再入场、加仓等统计的问题。",
-      "en": "Fixed overlapping positions counting as losses before they closed in statistics for re-entry or adding to a position after a loss."
-    },
-    {
-      "type": "fixed",
-      "zh": "修复跨午夜交易的星期归属偏差。外汇和贵金属按纽约收盘划分，国内期货夜盘按北京时间开盘当晚归类，加密货币保留周末统计。",
-      "en": "Corrected weekday grouping for trades crossing midnight. Forex and precious metals follow the New York close, Chinese futures night sessions count toward the evening they open in Beijing, and crypto statistics include weekends."
-    },
-    {
-      "type": "fixed",
-      "zh": "修复手动输入止损或止盈点数后，价格取整可能导致立即触发的问题。无效项保留原价，其他有效修改正常生效。",
-      "en": "Fixed rounding that could immediately trigger a stop loss or take profit entered in points. Invalid changes leave the original price in place, while valid changes still apply."
-    },
-    {
-      "type": "fixed",
-      "zh": "修复登录凭证自动续期时，会员下载行情可能中断并误报授权失败的问题。",
-      "en": "Fixed automatic sign-in renewal interrupting a member’s market data download and incorrectly reporting an authorization failure."
-    },
-    {
-      "type": "fixed",
-      "zh": "修复取消下载或保存数据后，数据库可能持续被占用、影响后续下载及切换资料库的问题。",
-      "en": "Fixed the database staying locked after canceling a download or saving data, which could block later downloads or switching libraries."
+      "zh": "修复 MT 工作区关闭画线联动后，画线仍可能出现在其他图表上的问题。切换品种再返回时，各图保留自己的画线。",
+      "en": "Fixed drawings sometimes appearing on other charts in the MT workspace when drawing sync was off. Each chart now keeps its own drawings when you switch symbols and return."
     }
   ]
 }
