@@ -1,15 +1,15 @@
 {
-  "version": "1.70.10",
-  "displayVersion": "v1.70.10",
-  "date": "2026-12-21",
+  "version": "1.70.20",
+  "displayVersion": "v1.70.20",
+  "date": "2026-12-25",
   "downloadIntro": {
-    "zh": "Mac 与 Windows 版均已更新至 v1.70.10，Mac 版提供 Apple 芯片与 Intel 芯片两个安装包。请选择与你的电脑匹配的安装包。",
-    "en": "Mac and Windows are now v1.70.10, and Mac comes in Apple silicon and Intel builds. Choose the installer that matches your computer."
+    "zh": "Mac 与 Windows 版均已更新至 v1.70.20，Mac 版提供 Apple 芯片与 Intel 芯片两个安装包。请选择与你的电脑匹配的安装包。",
+    "en": "Mac and Windows are now v1.70.20, and Mac comes in Apple silicon and Intel builds. Choose the installer that matches your computer."
   },
   "windows": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.10-Setup.exe",
-    "fileName": "TradeReplay-1.70.10-Setup.exe",
-    "installerLabel": ".exe · v1.70.10",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.20-Setup.exe",
+    "fileName": "TradeReplay-1.70.20-Setup.exe",
+    "installerLabel": ".exe · v1.70.20",
     "summary": {
       "zh": "适用于常见的 Intel 与 AMD 电脑，提供标准安装程序。",
       "en": "For common Intel and AMD PCs, delivered as a standard installer."
@@ -20,9 +20,9 @@
     }
   },
   "mac": {
-    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.10-arm64.dmg",
-    "fileName": "TradeReplay-1.70.10-arm64.dmg",
-    "installerLabel": ".dmg · v1.70.10",
+    "url": "https://dl.tradereplay.dev/TradeReplay-1.70.20-arm64.dmg",
+    "fileName": "TradeReplay-1.70.20-arm64.dmg",
+    "installerLabel": ".dmg · v1.70.20",
     "summary": {
       "zh": "适用于 Apple 芯片与 Intel 芯片的 Mac，以 DMG 磁盘映像安装。",
       "en": "For Apple silicon and Intel Macs, delivered as a DMG disk image."
@@ -32,8 +32,8 @@
       "en": "Download for Apple silicon"
     },
     "intel": {
-      "url": "https://dl.tradereplay.dev/TradeReplay-1.70.10-x64.dmg",
-      "fileName": "TradeReplay-1.70.10-x64.dmg",
+      "url": "https://dl.tradereplay.dev/TradeReplay-1.70.20-x64.dmg",
+      "fileName": "TradeReplay-1.70.20-x64.dmg",
       "button": {
         "zh": "下载 Intel 芯片版",
         "en": "Download for Intel"
@@ -42,34 +42,89 @@
   },
   "highlights": [
     {
-      "type": "new",
-      "zh": "固定便签。在图表的「文字与注释」中选择「固定便签」，点击放置提醒。拖动图表、缩放或切换周期时，便签保持在图中原来的相对位置。双击可编辑，也支持拖动、撤销和重做。",
-      "en": "Fixed notes. Choose Fixed note under Text and notes on the chart, then click to place a reminder. It stays in the same relative position as you pan, zoom or switch timeframes. Double-click to edit it or drag it to move it. You can also undo and redo changes."
+      "type": "fixed",
+      "zh": "止损、止盈填错时不再下单。止损或止盈填在错误的一侧、止损落在点差内、或填了无效数字时，订单不会发出，并提示原因和最近可设的价格；留空仍照常下单。按风险金额算手数时，原因直接写在止损栏下方，买卖按钮变灰；批量下单里不能下的品种会完整显示原因。持仓的止损止盈拖到或输入到无效位置时，保留原来的设置并提示。",
+      "en": "Orders with an invalid stop loss or take profit are no longer sent. If a stop or target is on the wrong side, the stop is inside the spread, or the number is invalid, the order is not placed and the app shows why, with the nearest price you can use. Leaving them blank still places the order. When you size by risk amount, the reason appears under the stop loss field and the buy and sell buttons are disabled. In batch orders, each symbol that cannot be placed shows the full reason. Dragging or typing a held position's stop or target to an invalid level keeps the previous setting and tells you why."
     },
     {
-      "type": "new",
-      "zh": "用 AI 助手整理复盘笔记。重新授权后，助手可在你确认后读取和保存训练日志、实盘日志、自由笔记及导入交易的备注。每批最多 10 项，默认追加，也可替换或撤销。如果正文已被手动修改，助手会停止覆盖并提示重新读取。",
-      "en": "Organize your trading notes with AI. After you renew access, your assistant can read and save entries in your training journal, live journal and free notes, as well as comments on imported trades, with your confirmation. Each batch can include up to 10 items. Changes are appended by default. You can also replace text or undo changes. If you edit the text manually, the assistant stops and asks to read it again before overwriting it."
+      "type": "fixed",
+      "zh": "国内期货历史里缺的 K 线能被发现并自动补齐，不会再显示「已是最新」却留有缺口。",
+      "en": "Missing bars in China futures history are now detected and filled in, instead of showing Up to date with gaps left behind."
+    },
+    {
+      "type": "fixed",
+      "zh": "MT 实盘：AI 模拟单卡住时，不再影响你自己的手动下单；AI 下单失败会说明原因。MT4 EA 升级到 v14，请在 MT4 里更新 EA。",
+      "en": "MT live trading: a stuck AI demo order no longer blocks your own manual orders, and failed AI orders explain why. The MT4 EA is now v14; please update the EA in MT4."
+    },
+    {
+      "type": "fixed",
+      "zh": "MT4 实盘：订单成交了、但止损或止盈没设上时，现在会弹出醒目提醒，指令记录里也会标出，方便马上补设。",
+      "en": "MT4 live trading: when an order fills but its stop loss or take profit was not set, a prominent alert now appears and the command log marks it, so you can set it right away."
+    },
+    {
+      "type": "fixed",
+      "zh": "固定点差的训练重新打开后，点差保持不变。",
+      "en": "Training sessions with a fixed spread keep that spread when you reopen them."
+    },
+    {
+      "type": "fixed",
+      "zh": "存档列表和概览里，同一个训练的回放进度显示一致。",
+      "en": "The session list and the overview now show the same replay progress for a session."
+    },
+    {
+      "type": "fixed",
+      "zh": "统计日历和日期范围按统计设置的时区计算。",
+      "en": "The statistics calendar and date ranges now use the time zone set in statistics settings."
+    },
+    {
+      "type": "fixed",
+      "zh": "修复恢复备份、删除数据、S3 备份偶尔一直转圈的问题，现在会提示重启软件。",
+      "en": "Fixed restoring a backup, deleting data or S3 backup sometimes spinning forever. The app now asks you to restart it instead."
+    },
+    {
+      "type": "fixed",
+      "zh": "自定义指标的参数很多时，源码和「删除」「保存」按钮不再被挤出窗口。",
+      "en": "With many inputs, a custom indicator's source and the Delete and Save buttons are no longer pushed out of the window."
+    },
+    {
+      "type": "fixed",
+      "zh": "修复没有图表时仍可开始回放、资料库在存档加载完之前关闭的问题。",
+      "en": "Fixed replay starting with no chart open, and the library closing before a session finished loading."
     },
     {
       "type": "improved",
-      "zh": "跳转和交易定位。跳到指定时间或查看某笔交易时，各张图分别按目标行情调整一次价格范围，保留各自的自动缩放、对数坐标和比例锁设置。",
-      "en": "Chart navigation. When you jump to a specific time or locate a trade, each chart adjusts its price range once to fit the target data. Each chart retains its own auto scale, logarithmic scale and ratio lock settings."
+      "zh": "优化账号登录的稳定性；发送验证码时，网络不稳定也只发一次，不会重复收到邮件。",
+      "en": "More reliable account sign-in. Verification codes are sent only once even on an unstable connection, so you no longer get duplicate emails."
     },
     {
-      "type": "fixed",
-      "zh": "修复手动调整价格轴后，跳到价格相差较大的时段可能看不到 K 线的问题。",
-      "en": "Fixed an issue that could hide candles when you manually adjusted the price scale and then jumped to a period with very different prices."
+      "type": "improved",
+      "zh": "ask 线默认显示，位置与模拟成交使用的点差一致；国内期货等没有点差的品种不显示。老用户升级后也会打开一次，之后手动关闭会保持关闭。",
+      "en": "The ask line is shown by default, at the spread used for simulated fills. Symbols without a spread, such as China futures, do not show it. It is turned on once after upgrading; if you turn it off afterwards it stays off."
     },
     {
-      "type": "fixed",
-      "zh": "修复先横向再纵向拖动图表时，松开鼠标后价格轴可能弹回原位置的问题。",
-      "en": "Fixed the price scale sometimes snapping back when you released the mouse after dragging the chart horizontally and then vertically."
+      "type": "improved",
+      "zh": "小周期下「看全部」放不下所有交易时会提示，并可一键切到大周期查看。",
+      "en": "On short timeframes, Show all tells you when not every trade fits and lets you switch to a larger timeframe in one click."
     },
     {
-      "type": "fixed",
-      "zh": "修复 MT 工作区关闭画线联动后，画线仍可能出现在其他图表上的问题。切换品种再返回时，各图保留自己的画线。",
-      "en": "Fixed drawings sometimes appearing on other charts in the MT workspace when drawing sync was off. Each chart now keeps its own drawings when you switch symbols and return."
+      "type": "improved",
+      "zh": "逐笔回放打开时，入场前的走势也在视野内；对账单回放可以往左拖到最早的本地 K 线。",
+      "en": "Trade-by-trade replay opens with the move before the entry in view, and statement replay can be dragged left to the earliest local bar."
+    },
+    {
+      "type": "improved",
+      "zh": "大额 USDT 金额在概览、交易表格和回放侧栏中完整显示。",
+      "en": "Large USDT amounts are shown in full in the overview, trade tables and replay sidebar."
+    },
+    {
+      "type": "improved",
+      "zh": "AI 助手：可一键接管、修复或替换已有的 TradeReplay 配置；读到的指标数值与图表一致；长时间使用不会失效；较大的 Claude Code 配置文件也能连接；空闲对话不占连接名额；可读取已下载的行情。AI 交易系统和回测使用同一套公式规则。",
+      "en": "AI assistants: take over, repair or replace an existing TradeReplay setup in one click; indicator values they read match the chart; connections no longer expire after long use; larger Claude Code config files connect; idle conversations do not use up connection slots; and assistants can read downloaded market data. AI trading systems and backtests use the same formula rules."
+    },
+    {
+      "type": "improved",
+      "zh": "Alt+R 或双击价格轴可解除价格与 K 线的比例锁定。",
+      "en": "Press Alt+R or double-click the price scale to release the price-to-bar ratio lock."
     }
   ]
 }
